@@ -1,8 +1,10 @@
+# Arrays
 ## Kadane's Algorithm
 - Designed to calculate a subarray with the maximum sum.
 - Typical Qs: Find a non-empty subarray with the largest sum.
+- Edge cases: Input array with only negative integers, empty/nonempty?
 
-### Brute force method
+### Brute Force Method
 With two pointers starting at the beginning of the input array, we'll run two loops (outer, inner) to calculate `cursum` and compare with `maxsum`. If `cursum` is greater than `maxsum`, update `maxsum`. Otherwise, keeping calculating `cursum`.
 ```python
 def bruteforce(nums):
@@ -16,9 +18,11 @@ def bruteforce(nums):
     return maxsum
 ```
 
-- Time complexity O(), space complexity O()
+- Time complexity $O(n^2)$, Space complexity $O(1)$
 
-### 
+### Optimised Method
+
+### Sliding Window
 
 
 
