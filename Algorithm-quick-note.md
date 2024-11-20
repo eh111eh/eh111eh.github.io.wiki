@@ -8,9 +8,11 @@ iii. Rebuild the heap after each extraction.
 *Max heaps have the largest value at the root node, and min heaps have the smallest value at the root node.
 *Heaps may contain duplicate values.
 
-<img width="591" alt="Screenshot 2024-11-20 at 14 45 47" src="https://github.com/user-attachments/assets/235b9dc5-ae52-43ae-b8f3-29d47a7c9640">
+<img width="672" alt="Screenshot 2024-11-20 at 15 43 26" src="https://github.com/user-attachments/assets/6f128bd7-9ed7-4d75-8f11-ab76dcec9ce9">
 
-The left child of an element at index $i$ is at $$2i+1$$ and the right child is at $2i+2$.
+leftChild = **2i** <br/>
+rightChild = **2i+1** <br/>
+parent = **i/2** <br/>
 
 | Time Complexity                 | Space Complexity          |
 | ------------------------------- | ------------------------- |
