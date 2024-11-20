@@ -35,11 +35,11 @@ Common Qs
 
 Practice code
 ```python
-
 # ------- Heap Sort -------
 # implementation of a heap
 class Heap:
     def __init__(self):
+        # dummy element at index 0 for easier calculation with indices
         self.heap = [0]
 
     # push - min heap
@@ -59,6 +59,16 @@ class Heap:
     
     # pop - min heap
     def pop(self):
+        """
+        i. structural property
+        ii. order property
+        """
+        # edge cases
+        if len(self.heap) == 1:
+            return None
+        if len(self.heap) == 2:
+            return self.heap.pop()
+
         # store root node (min element)
         res = self.heap[1]
         # swap the root node and the last child node
@@ -91,6 +101,7 @@ class Heap:
         return res
     
     def heapify
+    # TBA
 ```
 
 ### Merge Sort
