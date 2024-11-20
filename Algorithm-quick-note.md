@@ -33,6 +33,66 @@ Common Qs
 - [K Closest Points to Origin](https://neetcode.io/problems/k-closest-points-to-origin)
 - [Last Stone Weight](https://neetcode.io/problems/last-stone-weight)
 
+Practice code
+```python
+
+# ------- Heap Sort -------
+# implementation of a heap
+class Heap:
+    def __init__(self):
+        self.heap = [0]
+
+    # push - min heap
+    def push(self, val):
+        # append the input value into the endpoint of the queue
+        self.heap.append[val]
+        # our pointer i points `val`, which is very end of the queue
+        i = len(self.heap) - 1
+
+        # percolate up
+        while i > 1 and self.heap[i] < self.heap[i//2]:
+            tmp = self.heap[i]
+            self.heap[i] = self.heap[i//2]
+            self.heap[i//2] = tmp
+            # update our point i
+            i = i //2
+    
+    # pop - min heap
+    def pop(self):
+        # store root node (min element)
+        res = self.heap[1]
+        # swap the root node and the last child node
+        self.heap[1] = self.heap.pop()
+        # our pointer
+        i = 1
+
+        """
+        i. both children (left & right)
+        ii. left child only
+        iii. no child
+        """
+        # percolate down as long as we have left child
+        while 2*i < len(self.heap):
+            # scenario i: both children
+            if (2*i + 1) < len(self.heap) and self.heap[2*i + 1] < self.heap[2*i] and self.heap[2*i + 1] < self.heap[i]:
+                tmp = self.heap[i]
+                self.heap[i] = self.heap[2*i + 1]
+                self.heap[2*i + 1] = tmp
+                i = 2*i + 1
+            # scenario 2: left child only
+            elif self.heap[i] > self.heap[2*i]:
+                tmp = self.heap[i]
+                self.heap[i] = self.heap[2*i]
+                self.heap[2*i] = tmp
+                i = 2*i
+            # scenario 3: no child
+            else:
+                break
+        return res
+    
+    def heapify
+```
+
 ### Merge Sort
 ### Quicksort
 
