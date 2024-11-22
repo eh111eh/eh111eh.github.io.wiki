@@ -154,6 +154,10 @@ class Heap:
 ### Merge Sort
 ### Quicksort
 
+## Sliding Window & Two Pointers
+
+## Trees
+
 # Arrays
 ## Kadane's Algorithm
 - Designed to calculate a subarray with the maximum sum.
