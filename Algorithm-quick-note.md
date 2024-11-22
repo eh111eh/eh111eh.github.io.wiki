@@ -35,16 +35,14 @@ Common Qs
 - [Kth Largest Element In An Array](https://neetcode.io/problems/kth-largest-element-in-an-array)
 - [K Closest Points to Origin](https://neetcode.io/problems/k-closest-points-to-origin)
 - [Last Stone Weight](https://neetcode.io/problems/last-stone-weight)
+- [Task Scheduler](https://neetcode.io/problems/task-scheduling)
+- [Design Twitter](https://neetcode.io/problems/design-twitter-feed)
 
 Practice code
 ```python
 # ------- Heap Sort -------
 # implementation of a heap
 class Heap:
-    def __init__(self):
-        # dummy element at index 0 for easier calculation with indices
-        self.heap = [0]
-
     # push - min heap
     def push(self, val):
         # append the input value into the endpoint of the queue
@@ -53,13 +51,13 @@ class Heap:
         i = len(self.heap) - 1
 
         # percolate up
-        while i > 1 and self.heap[i] < self.heap[i//2]:
+        while i > 1 and self.heap[i] < self.heap[(i-2)//2]:
             tmp = self.heap[i]
-            self.heap[i] = self.heap[i//2]
-            self.heap[i//2] = tmp
+            self.heap[i] = self.heap[(i-2)//2]
+            self.heap[(i-2)//2] = tmp
             # update our point i
-            i = i //2
-    
+            i = (i-2)//2
+
     # pop - min heap
     def pop(self):
         """
@@ -85,51 +83,135 @@ class Heap:
         iii. no child
         """
         # percolate down as long as we have left child
-        while 2*i < len(self.heap):
+        while 2*i + 1 < len(self.heap):
             # scenario i: both children
-            if (2*i + 1) < len(self.heap) and self.heap[2*i + 1] < self.heap[2*i] and self.heap[2*i + 1] < self.heap[i]:
+            if (2*i + 2) < len(self.heap) and self.heap[2*i + 2] < self.heap[2*i + 1] and self.heap[2*i + 2] < self.heap[i]:
+                tmp = self.heap[i]
+                self.heap[i] = self.heap[2*i + 2]
+                self.heap[2*i + 2] = tmp
+                i = 2*i + 2
+            # scenario 2: left child only
+            elif self.heap[i] > self.heap[2*i + 1]:
                 tmp = self.heap[i]
                 self.heap[i] = self.heap[2*i + 1]
                 self.heap[2*i + 1] = tmp
                 i = 2*i + 1
-            # scenario 2: left child only
-            elif self.heap[i] > self.heap[2*i]:
-                tmp = self.heap[i]
-                self.heap[i] = self.heap[2*i]
-                self.heap[2*i] = tmp
-                i = 2*i
             # scenario 3: no child
             else:
                 break
         return res
+    
+    def heapify(self, arr):
+        """
+        Heapify chages a randomly sorted array into heap.
 
-    def heapify(self, nums):
-        self.heap = nums
-        ptr = (len(self.heap) -2) // 2
+        i. We calculate the index of the first non-leaf node,
+        which is n/2, where n is the number of elements in the heap.
+        ii. Starting from the first non-leaf node, we will percolate down,
+        the exact same way we did in the pop() function.
+        iii. After each iteration, we are going to decrement
+        the index by 1 so we can perform percolate down on the next non-leaf node.
+        iv. We will continue this process until we reach the root node.
+        """
+        # move the root node at index 0 to the end
+        arr.append(arr[0])
 
-        while ptr >= 0:
+        self.heap = arr
+
+        # set the pointer (round down)
+        ptr = len(self.heap) - 1 // 2
+
+        # percolate down
+        while ptr > 0:
+            """
+            Assuming we consider complete binary tree,
+            possible scenarios:
+                i. Both left/right child exist
+                ii. Left child
+                iii. No child
+            """
             i = ptr
-            while 2*i+1 < len(self.heap):
-                if (2*i+2 < len(self.heap) and
-                    self.heap[2*i+1] < self.heap[2*i+2] and
-                    self.heap[i] < self.heap[2*i+2]):
-                    tmp = self.heap[i]
-                    self.heap[i] = self.heap[2*i+2]
-                    self.heap[2*i+2] = tmp
-                    i = 2*i+2
-                elif self.heap[i] < self.heap[2*i+1]:
+            while 2*i < len(self.heap):
+                if (2*i+1 < len(self.heap) and
+                    self.heap[2*i] > self.heap[2*i+1] and 
+                    self.heap[i] > self.heap[2*i+1]):
                     tmp = self.heap[i]
                     self.heap[i] = self.heap[2*i+1]
                     self.heap[2*i+1] = tmp
                     i = 2*i+1
+                elif self.heap[i] > self.heap[2*i]:
+                    tmp = self.heap[i]
+                    self.heap[i] = self.heap[2*i]
+                    self.heap[2*i] = tmp
+                    i = 2*i
                 else:
                     break
             ptr -= 1
-        return self.heap
 ```
 
-### Merge Sort
 ### Quicksort
+Divide and conquer algorithm; break the problem down into smaller, more manageable parts. <br/><br/>
+
+i. Pick indices `pivot`, `i`(iterated through the loop), `s`. <br/>
+ii. Divide the array into two roughly equal halves; element smaller than pivot goes left side, element greater than pivot goes to right side.
+
+<img width="662" alt="Screenshot 2024-11-22 at 21 51 02" src="https://github.com/user-attachments/assets/8756448f-0be4-4e42-91a4-0f6522d3f234">
+
+
+|      Operation       | Big-O Time | Big-O Space |
+| -------------------- | ---------- | ----------- |
+| Partitioning (Best)  | $O(nlogn)$ | $O(logn)$   |
+| Partitioning (Worst) | $O(n^2)$   | $O(n)$      |
+*Each partition takes $O(n)$ time and number of levels in tree is $O(logn)$
+
+Stability <br/>
+Not stable because it exchanges non-adjacent element.
+
+Common Qs
+- [Kth Largest Element in an Array](https://neetcode.io/problems/kth-largest-element-in-an-array)
+- [K Closest Points to Origin](https://neetcode.io/problems/k-closest-points-to-origin)
+
+Practice Code
+```python
+# ------- Quick Sort -------
+# implementation of a quick sort
+def quickSort(arr, s, e):
+    """
+    i. set up pointers: pivot, left
+    ii. partitioning
+    iii. move pivot in between left & right paritions
+    iv. quick sort left & right partitions
+    """
+    # edge case
+    if e - s + 1 <= 1:
+        return arr
+
+    pivot = arr[e]
+    left = s
+
+    # partitioning: put elements smaller than pivot on left side
+    for i in range(s, e):
+        if arr[i] < pivot:
+            tmp = arr[left]
+            arr[left] = arr[i]
+            arr[i] = tmp
+            left += 1
+    
+    # move pivot in between left&right partition
+    arr[e] = arr[left]
+    arr[left] = pivot
+
+    # quick sort left partition
+    quickSort(arr, s, left - 1)
+
+    # quick sort right partition
+    quickSort(arr, left + 1, e)
+
+    return arr
+```
+
+
+### Merge Sort
 
 ## Sliding Window & Two Pointers
 
