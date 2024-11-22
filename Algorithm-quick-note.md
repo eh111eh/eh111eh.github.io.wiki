@@ -217,8 +217,9 @@ def quickSort(arr, s, e):
 ## Various Trees
 Binary tree / N-ary tree / Trie-tree / Red/Black tree / Splay tree / AVL tree
 
-Binary Tree
+### Binary Tree
 ![IMG_188B6FD61199-1](https://github.com/user-attachments/assets/e97c9119-d150-4bcd-b8c8-fa74a59c5669)
+- Effective in priority queues, sorting algorithms
 
 ```python
 class TreeNode:
@@ -226,6 +227,19 @@ class TreeNode:
         self.val = val
         self.left = None
         self.right = None
+```
+
+### N-ary Tree
+<img width="543" alt="Screenshot 2024-11-22 at 23 44 52" src="https://github.com/user-attachments/assets/11f3b068-abba-4dc6-8973-6241a19b366f">
+- Many children at every node.
+- The number of children for each node is not known.
+- Effective in scenarios where each node may have multiple possible paths or branches: hierarchical data structures or decision trees.
+
+```python
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.children = []
 ```
 
 ## Tree Traversal Algorithms: BFS & DFS
