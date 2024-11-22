@@ -214,11 +214,25 @@ def quickSort(arr, s, e):
 ## Merge Sort
 
 # Trees
-- Basic tree construction: Traversal & Manipulation algorithms.
-- Binary trees, n-ary trees and trie-trees. 
-- Balanced binary tree: Red/black tree, a splay tree or an AVL tree. You should know how it's implemented.
-- Tree traversal algorithms: BFS and DFS
-- Difference between inorder, postorder and preorder
+## Various Trees
+Binary tree / N-ary tree / Trie-tree / Red/Black tree / Splay tree / AVL tree
+
+Binary Tree
+![IMG_188B6FD61199-1](https://github.com/user-attachments/assets/e97c9119-d150-4bcd-b8c8-fa74a59c5669)
+
+```python
+class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+```
+
+## Tree Traversal Algorithms: BFS & DFS
+
+## Basic tree construction: Traversal & Manipulation algorithms.
+
+## Inorder, postorder and preorder
 
 
 # Sliding Window & Two Pointers
