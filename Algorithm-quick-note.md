@@ -213,9 +213,15 @@ def quickSort(arr, s, e):
 
 ### Merge Sort
 
-## Sliding Window & Two Pointers
+# Trees
+- Basic tree construction: Traversal & Manipulation algorithms.
+- Binary trees, n-ary trees and trie-trees. 
+- Balanced binary tree: Red/black tree, a splay tree or an AVL tree. You should know how it's implemented.
+- Tree traversal algorithms: BFS and DFS
+- Difference between inorder, postorder and preorder
 
-## Trees
+
+# Sliding Window & Two Pointers
 
 # Arrays
 ## Kadane's Algorithm
