@@ -149,7 +149,7 @@ class Heap:
             ptr -= 1
 ```
 
-### Quicksort
+## Quicksort
 Divide and conquer algorithm; break the problem down into smaller, more manageable parts. <br/><br/>
 
 i. Pick indices `pivot`, `i`(iterated through the loop), `s`. <br/>
@@ -211,7 +211,7 @@ def quickSort(arr, s, e):
 ```
 
 
-### Merge Sort
+## Merge Sort
 
 # Trees
 - Basic tree construction: Traversal & Manipulation algorithms.
