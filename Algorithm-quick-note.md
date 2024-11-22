@@ -5,7 +5,7 @@ i. Convert the input array into a max heap using `heapify`. <br/>
 ii. Extract the max element (root of the heap) repeatedly and place it at the end of the array. <br/>
 iii. Rebuild the heap after each extraction.
 
-*Max heaps have the largest value at the root node, and min heaps have the smallest value at the root node.
+*Max heaps have the largest value at the root node, and min heaps have the smallest value at the root node. <br/>
 *Heaps may contain duplicate values.
 
 <img width="672" alt="Screenshot 2024-11-20 at 15 43 26" src="https://github.com/user-attachments/assets/6f128bd7-9ed7-4d75-8f11-ab76dcec9ce9">
@@ -255,7 +255,7 @@ def bruteforce(nums):
 ### Brainstorming steps
 1. What can be constraints? Any assumptions?
 2. Example input/output & edge cases
-3. Design of the algorithm - Verbally explain it before coding
+3. Design of the algorithm - Verbally/visually explain it before actually coding it up
 4. Code up
 5. Time/Space complexity
 5. Check validity with test cases
