@@ -10,9 +10,9 @@ iii. Rebuild the heap after each extraction.
 
 <img width="672" alt="Screenshot 2024-11-20 at 15 43 26" src="https://github.com/user-attachments/assets/6f128bd7-9ed7-4d75-8f11-ab76dcec9ce9">
 
-leftChild = **2i** <br/>
-rightChild = **2i+1** <br/>
-parent = **i/2** <br/>
+leftChild = **2i+1** <br/>
+rightChild = **2i+2** <br/>
+parent = **(i-2)/2** <br/>
 
 | Operation   | Big-O Time | Big-O Space |
 | ----------- | ---------- | ----------- |
@@ -20,7 +20,7 @@ parent = **i/2** <br/>
 | Push        | $O(logn)$  | $O(1)$ (happens in-place) |
 | Pop         | $O(logn)$  | $O(1)$ (happens in-place) |
 | Heapify     | $O(n)$     | $O(1)$ (happens in-place) |
-* Building a heap of size $n$ by pushing each element one by one runs $O(nlogn)$ time - $logn$ for each insertion x $n$ times.
+* Building a heap of size $n$ by pushing each element one by one runs $O(nlogn)$ time - $O(n)$ for building a heap, $O(logn)$ for heapify
 
 Example
 - Input: [4, 10, 3, 5, 1]
@@ -103,52 +103,29 @@ class Heap:
                 break
         return res
 
-    def heapify(self, arr):
-        """
-        Heapify chages a randomly sorted array into heap.
+    def heapify(self, nums):
+        self.heap = nums
+        ptr = (len(self.heap) -2) // 2
 
-        i. We calculate the index of the first non-leaf node,
-        which is n/2, where n is the number of elements in the heap.
-        ii. Starting from the first non-leaf node, we will percolate down,
-        the exact same way we did in the pop() function.
-        iii. After each iteration, we are going to decrement
-        the index by 1 so we can perform percolate down on the next non-leaf node.
-        iv. We will continue this process until we reach the root node.
-        """
-        # move the root node at index 0 to the end
-        arr.append(arr[0])
-
-        self.heap = arr
-
-        # set the pointer (round down)
-        ptr = len(self.heap) - 1 // 2
-
-        # percolate down
-        while ptr > 0:
-            """
-            Assuming we consider complete binary tree,
-            possible scenarios:
-                i. Both left/right child exist
-                ii. Left child
-                iii. No child
-            """
+        while ptr >= 0:
             i = ptr
-            while 2*i < len(self.heap):
-                if (2*i+1 < len(self.heap) and
-                    self.heap[2*i] > self.heap[2*i+1] and 
-                    self.heap[i] > self.heap[2*i+1]):
+            while 2*i+1 < len(self.heap):
+                if (2*i+2 < len(self.heap) and
+                    self.heap[2*i+1] < self.heap[2*i+2] and
+                    self.heap[i] < self.heap[2*i+2]):
+                    tmp = self.heap[i]
+                    self.heap[i] = self.heap[2*i+2]
+                    self.heap[2*i+2] = tmp
+                    i = 2*i+2
+                elif self.heap[i] < self.heap[2*i+1]:
                     tmp = self.heap[i]
                     self.heap[i] = self.heap[2*i+1]
                     self.heap[2*i+1] = tmp
                     i = 2*i+1
-                elif self.heap[i] > self.heap[2*i]:
-                    tmp = self.heap[i]
-                    self.heap[i] = self.heap[2*i]
-                    self.heap[2*i] = tmp
-                    i = 2*i
                 else:
                     break
             ptr -= 1
+        return self.heap
 ```
 
 ### Merge Sort
