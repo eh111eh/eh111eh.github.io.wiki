@@ -215,6 +215,46 @@ def quickSort(arr, s, e):
 ## Merge Sort
 
 # Trees
+
+## Binary Search Trees
+BST = Binary trees + sorted property
+- Every node in the left subtree is smaller than the root and every node in the right subtree is greater than the root.
+- Recursive property: property applies to all subtrees.
+- It's more efficient than sorted array when inserting/deleting; BST takes $O(logn)$ vs sorted array takes $O(n)$.
+
+|     Operation     | Time Complexity |
+| ----------------- | --------------- |
+| Search (balanced) |    $O(logn)$    |
+| Search (skewed)   |    $O(n)$       |
+
+```python
+# ------- Binary Search Tree -------
+# implementation of a binary search tree
+
+def search(root, target):
+    """
+    Compare the target and the root,
+    and eliminate half (left/right) of subtrees;
+    Recursive method
+    """
+    # base case: null or no bst
+    if not root:
+        return False
+    
+    if target > root.val:
+        return search(root.right, target)
+    elif target < root.val:
+        return search(root.left, target)
+    else:
+        return True
+```
+
+## Tree Traversal Algorithms: BFS & DFS
+
+## Basic tree construction: Traversal & Manipulation algorithms.
+
+## Inorder, postorder and preorder
+
 ## Various Trees
 Binary tree / N-ary tree / Trie-tree / Red-Black tree / Splay tree / AVL tree
 
@@ -629,12 +669,9 @@ class RedBlackTree:
         return x
 ```
 
-## Tree Traversal Algorithms: BFS & DFS
+### Splay tree
 
-## Basic tree construction: Traversal & Manipulation algorithms.
-
-## Inorder, postorder and preorder
-
+### AVL tree
 
 # Sliding Window & Two Pointers
 
