@@ -216,7 +216,7 @@ def quickSort(arr, s, e):
 
 # Trees
 ## Various Trees
-Binary tree / N-ary tree / Trie-tree / Red/Black tree / Splay tree / AVL tree
+Binary tree / N-ary tree / Trie-tree / Red-Black tree / Splay tree / AVL tree
 
 ### Binary Tree
 ![IMG_188B6FD61199-1](https://github.com/user-attachments/assets/e97c9119-d150-4bcd-b8c8-fa74a59c5669)
@@ -309,8 +309,28 @@ class Trie:
         return True
 ```
 
-### Red/Black tree
+### Red-Black Tree
+Self-balancing binary search tree; each node has an additional attribute, colour (black/red). Due to its efficient data retrieval/manipulation, it's useful when you do fairly frequent inserts, deletes, and retrievals on the tree.
+- Guaranteed height of $O(logn)$ for $n$ items.
+- Nodes require one storage bit to keep track of colour.
+- The longest path (too to farthest NIL) is no more than twice the length of the shortest path (root to nearest NIL).
+  - Shortest path: all black nodes
+  - Longest path: alternating red and black
+- Operations: Search, Insert, Remove -- Insert and Remove require rotation.
 
+<img width="560" alt="Screenshot 2024-11-23 at 19 56 25" src="https://github.com/user-attachments/assets/15cb7123-f12b-49c9-8f70-ce9f2afdc5a4">
+
+Rules
+- A node is either red or black.
+- The root and leaves (NIL) are black.
+- If a node is red, then its children are black.
+- All paths from a node to its NIL descendants contain the same number of black nodes (excluding the starting node).
+
+|   Operation   | Time Complexity | Space Complexity |
+| ------------- | --------------- | ---------------- |
+|     Search    |   $O(logn)$     |       $O(n)$     |
+|     Insert    |   $O(logn)$     |       $O(n)$     |
+|     Remove    |   $O(logn)$     |       $O(n)$     |
 
 ## Tree Traversal Algorithms: BFS & DFS
 
