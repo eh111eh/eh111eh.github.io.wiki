@@ -162,6 +162,7 @@ ii. Divide the array into two roughly equal halves; element smaller than pivot g
 | -------------------- | ---------- | ----------- |
 | Partitioning (Best)  | $O(nlogn)$ | $O(logn)$   |
 | Partitioning (Worst) | $O(n^2)$   | $O(n)$      |
+
 *Each partition takes $O(n)$ time and number of levels in tree is $O(logn)$
 
 Stability <br/>
@@ -230,7 +231,8 @@ class TreeNode:
 ```
 
 ### N-ary Tree
-<img width="543" alt="Screenshot 2024-11-22 at 23 44 52" src="https://github.com/user-attachments/assets/11f3b068-abba-4dc6-8973-6241a19b366f">
+<img width="543" alt="Screenshot 2024-11-22 at 23 44 52" src="https://github.com/user-attachments/assets/11f3b068-abba-4dc6-8973-6241a19b366f"> <br/>
+
 - Many children at every node.
 - The number of children for each node is not known.
 - Effective in scenarios where each node may have multiple possible paths or branches: hierarchical data structures or decision trees.
@@ -241,6 +243,74 @@ class Node:
         self.data = data
         self.children = []
 ```
+
+### Trie (Prefix Tree)
+Very efficient to search a word (with prefix).
+
+<img width="593" alt="Screenshot 2024-11-23 at 02 01 18" src="https://github.com/user-attachments/assets/6296ad96-a422-41bc-bce3-96bf1c5e6487">
+
+- Since there're 26 letters (a-z), each node can have at most 26 children.
+- Different from hashmap: hasmap isn't possible to do prefix search, i.e., Q. Is there any word starting with "a"?
+
+Complexity <br/>
+*where $w$ is the length of the word
+
+|    Operation  | Time Complexity |
+| ------------- | --------------- |
+|  Insert Word  |      $O(w)$     |
+|  Search Word  |      $O(w)$     | 
+| Search Prefix |      $O(w)$     |
+
+- Common Qs
+
+Practice Code:
+```python
+# ------- Trie Tree -------
+# implementation of a trie tree
+
+class TrieNode:
+    """
+    i. Empty root, children of a node is hashmap (flexible)
+    ii. Boolean value for each node to determine if it's the end of the word.
+    iii. It's redundant to initalise the nodes with letters.
+    """
+    def __init__(self):
+        self.children = {}
+        self.word = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode
+    
+    def insert(self, word):
+        # insert a word if tree doesn't have one
+        curr = self.root
+        for c in word:
+            if c not in curr.children:
+                curr.children[c] = TrieNode()
+            curr = curr.children[c] # update pointer
+        # set endpoint
+        curr.word = True
+
+    def search(self, word):
+        curr = self.root
+        for c in word:
+            if c not in curr.children:
+                return False
+            curr = curr.children[c]
+        return curr.word
+    
+    def startsWith(self, prefix):
+        curr = self.root
+        for c in prefix:
+            if c not in curr.children:
+                return False
+            curr = curr.children[c]
+        return True
+```
+
+### Red/Black tree
+
 
 ## Tree Traversal Algorithms: BFS & DFS
 
