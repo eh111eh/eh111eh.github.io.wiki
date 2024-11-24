@@ -861,6 +861,8 @@ class RedBlackTree:
 
 # Sliding Window & Two Pointers
 
+# Linked Lists
+
 # Arrays
 ## Kadane's Algorithm
 - Designed to calculate a subarray with the maximum sum.
