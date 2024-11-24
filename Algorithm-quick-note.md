@@ -863,7 +863,7 @@ class RedBlackTree:
 
 ## Sliding Window (Fixed)
 Maintain two pointers that are k apart from each other. <br/>
-Use `hash sets` for $O(n)$ lookup, removal, and add.
+Use `hash sets` for $O(1)$ lookup, removal, and add.
 
 Complexity
 - Time: $O_t(1)$ due to hash set.
@@ -876,6 +876,11 @@ Common Qs
 ```python
 # ------- Sliding Window (Fixed) -------
 # implementation of sliding window (fixed)
+
+"""
+Q. Given an array, return true if there are two elements
+within a window of size k that are equal.
+"""
 
 def closeDuplicates(nums, k):
     """
@@ -903,6 +908,7 @@ def closeDuplicates(nums, k):
 ```
 
 ## Sliding Window (Variable Size)
+
 
 # Linked Lists
 
