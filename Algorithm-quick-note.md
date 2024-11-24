@@ -968,6 +968,62 @@ def shortestSubarray(nums, target):
 ```
 
 ## Two Pointers
+Take care of two individual elements that two pointers are pointing at, rather than the window.
+
+Complexity
+- Time: $O(n)$ because we only visit each element once.
+
+Common Qs
+- [Valid Palindrome](https://neetcode.io/problems/is-palindrome)
+- [Two Sum II Input Array is Sorted](https://neetcode.io/problems/two-integer-sum-ii)
+- [Remove Duplicates From Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/description/)
+- [Remove Duplicates From Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/description/)
+- [Container With Most Water](https://neetcode.io/problems/max-water-container)
+- [Trapping Rain Water](https://neetcode.io/problems/trapping-rain-water)
+
+```python
+# ------- Two Pointers -------
+# implementation of two pointers
+
+# O_t(n)
+def isPalindrome(word):
+    """
+    Q. Check if an array is palindrome.
+
+    i. Initialise two pointers L, R at the edges of given array.
+    ii. Check if word[L] = word[R] as long as L and R don't cross each other.
+    """
+    L, R = 0, len(word) - 1
+
+    while L < R:
+        if word[L] != word[R]:
+            return False
+        L += 1
+        R -= 1
+    return True
+
+# O_t(n)
+def targetSum(nums, target):
+    """
+    Q. Given a sorted input array, return the two indicies of two
+    elements which sums up to the target value. Assume there's
+    exactly one solution.
+
+    i. Initialise two pointers L, R at the edges of given array.
+    ii. Sum nums[L] + nums[R]
+        - If sum > target, then decrement R
+        - If sum < target, then increment L
+    """
+    L, R = 0, len(nums) - 1
+
+    while L < R:
+        if nums[L] + nums[R] > target:
+            R -= 1
+        elif nums[L] + nums[R] < target:
+            L += 1
+        else:
+            [L, R]
+```
 
 # Linked Lists
 
