@@ -861,6 +861,49 @@ class RedBlackTree:
 
 # Sliding Window & Two Pointers
 
+## Sliding Window (Fixed)
+Maintain two pointers that are k apart from each other. <br/>
+Use `hash sets` for $O(n)$ lookup, removal, and add.
+
+Complexity
+- Time: $O_t(1)$ due to hash set.
+- Space: $O_s(k)$ because we store at most k distinct elements in our hash set.
+
+Common Qs
+- [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/description/)
+- [Number of Sub Arrays of Size K and Avg Greater than or Equal to Threshold](https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/description/)
+
+```python
+# ------- Sliding Window (Fixed) -------
+# implementation of sliding window (fixed)
+
+def closeDuplicates(nums, k):
+    """
+    Set window of size <=k using hash sets.
+        - Efficiently check if we have any duplicates in the window
+
+    Possible Scenarios:
+    i. Window size is greater than k
+        --> shift L by incrementing by 1 & remove element L is pointing from the set.
+    ii. Duplicate found --> return true
+    iii. Otherwise, simply add the element R pointer is pointing to the set.
+    """
+    window = set()
+    L = 0
+
+    for R in range(len(nums)):
+        if R - L + 1 > k:
+            window.remove(nums[L])
+            L += 1
+        if nums[R] in window:
+            return True
+        window.add(nums[R])
+
+    return False
+```
+
+## Sliding Window (Variable Size)
+
 # Linked Lists
 
 # Arrays
