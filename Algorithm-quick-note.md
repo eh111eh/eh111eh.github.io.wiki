@@ -320,11 +320,72 @@ class BinarySearchTree:
         return root
 ```
 
-## Tree Traversal Algorithms: BFS & DFS
+## Tree Traversal Algorithms: DFS & BFS
+### Depth-First Search (DFS)
+It goes as deep as possible before backtrack/other operations.
 
-## Basic tree construction: Traversal & Manipulation algorithms.
+We repeat the following three steps until we visit every node in a tree:
+1. Pick the direction (left/right)
+2. A pointer goes as deep down left as before it reaches null
+3. A pointer backtracks to the root, and goes to right
 
-## Inorder, postorder and preorder
+Methods to traverse a tree in DFS:
+- Inorder: left --> root --> right; efficient when getting nodes of BST in non-decreasing order
+- Preorder: root --> left --> right: efficient when making a copy
+- Postorder: left --> right --> root: efficient when deleting a tree
+```
+         Inorder                    Preorder           Postorder
+       <3>  4                    <1>   4                        <6>  4    
+          /    \                     /    \                       /     \
+   <2>   3      6  <5>        <2>   3      6  <4>          <2>   3       6  <5>
+        /      / \                 /      / \                   /       / \
+  <1>  2  <4> 5   7  <6>    <3>   2  <5> 5   7  <6>      <1>   2  <3>  5   7  <4>
+```
+
+Complexity
+- Time: $O(n)$
+- Space: $O(logn)$ for balanced, $O(n)$ for skewed tree
+
+Common Qs
+- [Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/description/)
+- [Kth Smallest Element In a Bst](https://neetcode.io/problems/kth-smallest-integer-in-bst)
+- [Construct Binary Tree From Preorder And Inorder Traversal](https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal)
+
+Practice Code
+```python
+class DFS:
+    # left --> root --> right
+    def inorder(root):
+        # base case
+        if not root:
+            return
+        # use recursion
+        DFS.inorder(root.left)
+        print(root.val)
+        DFS.inorder(root.right)
+    
+    # root --> left --> right
+    def preorder(root):
+        # base case
+        if not root:
+            return
+        
+        print(root.val)
+        DFS.preorder(root.left)
+        DFS.preorder(root.right)
+
+    # left --> right --> root
+    def postorder(root):
+        # base case
+        if not root:
+            return
+        
+        DFS.postorder(root.left)
+        DFS.postorder(root.right)
+        print(root.val)
+```
+
+### Breadth-First Search (BFS)
 
 ## Various Trees
 Binary tree / N-ary tree / Trie-tree / Red-Black tree / Splay tree / AVL tree
