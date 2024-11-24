@@ -222,31 +222,102 @@ BST = Binary trees + sorted property
 - Recursive property: property applies to all subtrees.
 - It's more efficient than sorted array when inserting/deleting; BST takes $O(logn)$ vs sorted array takes $O(n)$.
 
-|     Operation     | Time Complexity |
-| ----------------- | --------------- |
-| Search (balanced) |    $O(logn)$    |
-| Search (skewed)   |    $O(n)$       |
+|              Operation               | Time Complexity |
+| ------------------------------------ | --------------- |
+| Search/Insertion/Deletion (balanced) |    $O(logn)$    |
+| Search/Insertion/Deletion (skewed)   |    $O(h)$       |
+
+*where h is the height of the tree
+
+Common Qs
+- [Search In A Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/description/)
+- [Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/description/)
+- [Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/description/)
 
 ```python
 # ------- Binary Search Tree -------
 # implementation of a binary search tree
+class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
 
-def search(root, target):
-    """
-    Compare the target and the root,
-    and eliminate half (left/right) of subtrees;
-    Recursive method
-    """
-    # base case: null or no bst
-    if not root:
-        return False
+class BinarySearchTree:
+    #  O(logn) if balanced
+    def search(root, target):
+        """
+        Compare the target and the root,
+        and eliminate half (left/right) of subtrees;
+        Recursive method
+        """
+        # base case: null or no bst
+        if not root:
+            return False
+        
+        if target > root.val:
+            return BinarySearchTree.search(root.right, target)
+        elif target < root.val:
+            return BinarySearchTree.search(root.left, target)
+        else:
+            return True
+
+    #  O(logn) if balanced
+    def insert(root, val):
+        """
+        Insert a new node and return the root of the BST.
+        """
+        if not root:
+            return TreeNode(val)
+        
+        if val > root.val:
+            return BinarySearchTree.insert(root.right, val)
+        elif val < root.val:
+            return BinarySearchTree.insert(root.left, val)
+        return root
     
-    if target > root.val:
-        return search(root.right, target)
-    elif target < root.val:
-        return search(root.left, target)
-    else:
-        return True
+    def minValueNode(root):
+        curr = root
+        while curr and curr.left:
+            curr = curr.left
+        return curr
+    
+    #  O(logn) if balanced
+    def remove(root, val):
+        """
+        Remove a node and return the root of the BST.
+
+        Two cases:
+        i. The target node has 0 or 1 child
+           - 0 child: pointer of its parent will point null
+           - 1 child: pointer of its parent will point its child
+        ii. The target node has 2 children
+           - Find minimum value of the right subtree
+           - Replace the root node to the min value
+           - Remove that minimum value
+        """
+        if not root:
+            return None
+        
+        # recursively call remove function
+        # to search for the node to remove
+        if val > root.val:
+            root.right = BinarySearchTree.remove(root.right, val) # update right child after remove operation
+        elif val < root.val:
+            root.left = BinarySearchTree.remove(root.left, val)
+        else:
+            # node has no left child
+            if not root.left:
+                return root.right
+            # node has no right child
+            elif not root.right:
+                return root.left
+            # node has two children
+            else:
+                minNode = BinarySearchTree.minNode(root.right)
+                root.val = minNode.val
+                root.right = BinarySearchTree.remove(root.right, minNode.val)
+        return root
 ```
 
 ## Tree Traversal Algorithms: BFS & DFS
