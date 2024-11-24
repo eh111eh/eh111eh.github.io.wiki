@@ -386,6 +386,60 @@ class DFS:
 ```
 
 ### Breadth-First Search (BFS)
+Visits all nodes on the same level before moving to the next level; traverse level by level
+- Use ***queue***, specifically deque: remove elements from the head, append elements to the tail.
+
+Complexity
+- Time & Space: $O(n)$
+
+Steps:
+1. Append root to the queue
+2. Enter while loop as long as the queue isn't empty
+3. Remove the node in current level from queue
+4. If the node has children, append them to queue
+5. After current loop is done, increment level by 1
+
+<img width="575" alt="Screenshot 2024-11-24 at 02 05 31" src="https://github.com/user-attachments/assets/ba125f85-117d-43c8-83d9-8f1999712cb3">
+
+Common Qs
+- [Binary Tree Level Order Traversal](https://neetcode.io/problems/level-order-traversal-of-binary-tree)
+- [Binary Tree Right Side View](https://neetcode.io/problems/binary-tree-right-side-view)
+
+Practice Code
+```python
+# ------- BFS: Breadth First Search -------
+# implementation of a breadth first search
+from collections import deque
+
+def bfs(root):
+    """
+    i. append root to queue.
+    ii. enter while loop as long as queue is not empty.
+    iii. remove node in current level from queue.
+    iv. if node has children, append them to queue.
+    v. increment level by 1 after current loop is done.
+    """
+    # step i
+    queue = deque()
+    level = 0
+    if root:
+        queue.append(root)
+    
+    # step ii
+    while len(queue) > 0:
+        print("level: ", level)
+        for i in range(len(queue)):
+            # step iii
+            curr = queue.popleft()
+            print(curr.val)
+            #step iv
+            if curr.left:
+                queue.append(curr.left)
+            if curr.right:
+                queue.append(curr.right)
+        # step v
+        level += 1
+```
 
 ## Various Trees
 Binary tree / N-ary tree / Trie-tree / Red-Black tree / Splay tree / AVL tree
