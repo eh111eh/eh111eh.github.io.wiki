@@ -880,6 +880,8 @@ Common Qs
 """
 Q. Given an array, return true if there are two elements
 within a window of size k that are equal.
+
+* Two pointers L and R start from different positions in this case.
 """
 
 def closeDuplicates(nums, k):
@@ -908,7 +910,64 @@ def closeDuplicates(nums, k):
 ```
 
 ## Sliding Window (Variable Size)
+When we don't have a fixed window size and we need to keep expanding our window as long as our window meets a certain constraint.
 
+Complexity
+- Time: $O_t(n)$ because the inner loop don't necessarily run $n$ times at every iteration.
+
+Common Qs
+- [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/description/)
+- [Longest Substring Without Repeating Characters](https://neetcode.io/problems/longest-substring-without-duplicates)
+- [Longest Repeating Character Replacement](https://neetcode.io/problems/longest-repeating-substring-with-replacement)
+
+```python
+# ------- Sliding Window (Variable Size) -------
+# implementation of sliding window (variable size)
+
+def longestSubarray(nums, k):
+    """
+    Q. Find the length of the longest subarray
+    with the same value in each position.
+
+    * we can initialise two pointers L and R at the same position.
+
+    i. If nums[L] = nums[R]: store max window size.
+    ii. If not, shift L pointer to R.
+    """
+    length = 0
+    L = 0
+
+    for R in range(len(nums)):
+        if nums[L] != nums[R]:
+            L = R
+        length = max(length, R - L + 1)
+    return length
+
+def shortestSubarray(nums, target):
+    """
+    Q. Find the minimum length subarray, where the sum is greater than or equal
+    to the target. Assume all values are positive.
+
+    * we can initialise two pointers L and R at the same position.
+
+    i. Check if window has a sum greater than or equal to the target.
+       - expanding window from the right.
+    ii. Once window satisfies the condition, minimise the window size by
+        shrinking window from the left.
+    """
+    L, total = 0, 0
+    length = float("inf")
+
+    for R in range(len(nums)):
+        total += nums[R]
+        while total >= target:
+            length = min(length, R - L + 1)
+            total -= nums[L]
+            L += 1
+    return 0 if length == float("inf") else length
+```
+
+## Two Pointers
 
 # Linked Lists
 
