@@ -859,9 +859,35 @@ class RedBlackTree:
 
 ### AVL tree
 
-# Sliding Window & Two Pointers
+# Linked Lists
 
-## Sliding Window (Fixed)
+# Arrays
+## Kadane's Algorithm
+- Designed to calculate a subarray with the maximum sum.
+- Typical Qs: Find a non-empty subarray with the largest sum.
+- Edge cases: Input array with only negative integers, empty/nonempty?
+
+### Brute Force Method
+With two pointers starting at the beginning of the input array, we'll run two loops (outer, inner) to calculate `cursum` and compare with `maxsum`. If `cursum` is greater than `maxsum`, update `maxsum`. Otherwise, keeping calculating `cursum`.
+```python
+def bruteforce(nums):
+    maxsum = num[0]
+
+    for i in range(len(nums)):
+        cursum = 0
+        for j in range(i, len(nums)):
+            cursum += nums[j]
+            maxsum = max(maxsum, cursum)
+    return maxsum
+```
+
+- Time complexity $O(n^2)$, Space complexity $O(1)$
+
+### Optimised Method
+
+## Sliding Window & Two Pointers
+
+### Sliding Window (Fixed)
 Maintain two pointers that are k apart from each other. <br/>
 Use `hash sets` for $O(1)$ lookup, removal, and add.
 
@@ -909,7 +935,7 @@ def closeDuplicates(nums, k):
     return False
 ```
 
-## Sliding Window (Variable Size)
+### Sliding Window (Variable Size)
 When we don't have a fixed window size and we need to keep expanding our window as long as our window meets a certain constraint.
 
 Complexity
@@ -967,7 +993,7 @@ def shortestSubarray(nums, target):
     return 0 if length == float("inf") else length
 ```
 
-## Two Pointers
+### Two Pointers
 Take care of two individual elements that two pointers are pointing at, rather than the window.
 
 Complexity
@@ -1024,37 +1050,6 @@ def targetSum(nums, target):
         else:
             [L, R]
 ```
-
-# Linked Lists
-
-# Arrays
-## Kadane's Algorithm
-- Designed to calculate a subarray with the maximum sum.
-- Typical Qs: Find a non-empty subarray with the largest sum.
-- Edge cases: Input array with only negative integers, empty/nonempty?
-
-### Brute Force Method
-With two pointers starting at the beginning of the input array, we'll run two loops (outer, inner) to calculate `cursum` and compare with `maxsum`. If `cursum` is greater than `maxsum`, update `maxsum`. Otherwise, keeping calculating `cursum`.
-```python
-def bruteforce(nums):
-    maxsum = num[0]
-
-    for i in range(len(nums)):
-        cursum = 0
-        for j in range(i, len(nums)):
-            cursum += nums[j]
-            maxsum = max(maxsum, cursum)
-    return maxsum
-```
-
-- Time complexity $O(n^2)$, Space complexity $O(1)$
-
-### Optimised Method
-
-### Sliding Window
-
-
-
 
 ### Brainstorming steps
 1. What can be constraints? Any assumptions?
