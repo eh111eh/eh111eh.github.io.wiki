@@ -861,6 +861,114 @@ class RedBlackTree:
 
 # Linked Lists
 
+### Singly Linked Lists
+
+They can be stored in memory not contiguously; not in the order of reference.
+
+```
+|   ListNode   |
+|--------------|
+| value | next |
+```
+- value: stores value of the node
+- next: stores reference to the next node
+
+```python
+# ------- Singly Linked Lists -------
+# implementation of singly linked lists
+
+class ListNode:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+```
+
+Traversal
+```python
+# traversal
+cur = ListNode1
+while cur:
+    cur = cur.next
+```
+
+Operations with two pointers: `head`, `tail`
+1. Appending
+```python
+# appending
+tail.next = ListNode4
+tail = ListNode4
+```
+
+<img width="539" alt="Screenshot 2024-11-25 at 00 21 46" src="https://github.com/user-attachments/assets/557cc38a-afcb-4294-bb4b-1e4e5e283825">
+
+2. Deleting
+```python
+# deleting
+head.next = head.next.next
+```
+
+<img width="539" alt="Screenshot 2024-11-25 at 00 21 58" src="https://github.com/user-attachments/assets/bd6f4299-b9d9-4be4-9163-6b5c612ac5a5">
+
+Complexity
+| Operation | Big-O Time | Note |
+| --------- | ---------- | ---- |
+| Access    | $O(n)$     |      |
+| Search    | $O(n)$     |      |
+| Insertion | $O(1)^*$   |      |
+| Deletion  | $O(1)^*$   |      |
+ * $O(1)^*$: Assuming you already have a reference to the node at the desired position
+
+Common Qs
+- [Reverse Linked List](https://neetcode.io/problems/reverse-a-linked-list)
+- [Merge Two Sorted Lists](https://neetcode.io/problems/merge-two-sorted-linked-lists)
+
+### Doubly Linked Lists
+
+```
+|       ListNode      |
+|---------------------|
+| prev | value | next |
+```
+- prev: stores reference to the previous node
+- value: stores value of the node
+- next: stores reference to the next node
+
+Operations
+1. Insertion End
+```python
+tail.next = ListNode4
+ListNode4.prev = tail
+tail = tail.next
+```
+<img width="539" alt="Screenshot 2024-11-25 at 00 33 05" src="https://github.com/user-attachments/assets/d31aaf90-b2ba-402e-a80a-c773bc9de1ff">
+
+2. Insertion Front
+```python
+Listnode4.next = head
+ListNode1.prev = ListNode4
+head = ListNode4
+```
+
+3. Deletion End
+```python
+ListNode2 = tail.prev
+ListNode2.next = null
+tail = ListNode2
+```
+
+4. Deletion Front
+```python
+head.next.prev = null
+head = head.next
+```
+
+Complexity <br/>
+As same as singly linked list
+
+Common Qs
+- [Design Linked List](https://leetcode.com/problems/design-linked-list/description/)
+- [Design Browser History](https://leetcode.com/problems/design-browser-history/description/)
+
 # Arrays
 ## Kadane's Algorithm
 - Designed to calculate a subarray with the maximum sum.
