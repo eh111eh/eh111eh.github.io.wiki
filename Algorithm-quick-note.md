@@ -1298,9 +1298,61 @@ Common Qs
 - [Max Area of Island](https://neetcode.io/problems/max-area-of-island)
 
 ### Matrix - BFS
+- Commonly used to find the shortest path in a graph.
+- Allow ourselves to move in 4 directions (horizontally and vertically).
+- Use a hash set: keep track of visited vertices.
+- Use a double ended queue: keep track of all visited vertices at each level and keep track of the current level.
 
+Say our question is:
+```
+Q: Find the length of the shortest path
+from top left of the grid to the bottom right.
 
+# Matrix (2D Grid)
+grid = [[0, 0, 0, 0],
+        [1, 1, 0, 0],
+        [0, 0, 0, 1],
+        [0, 1, 0, 0]]
+```
 
+```python
+# Shortest path from top left to bottom right
+def bfs(grid):
+    ROWS, COLS = len(grid), len(grid[0])
+    visit = set()
+    queue = deque()
+    queue.append((0, 0))
+    visit.add((0, 0))
+
+    length = 0
+    while queue:
+        for i in range(len(queue)):
+            r, c = queue.popleft()
+            if r == ROWS - 1 and c == COLS - 1:
+                return length
+
+            neighbors = [[0, 1], [0, -1], [1, 0], [-1, 0]]
+            for dr, dc in neighbors:
+                if (min(r + dr, c + dc) < 0 or
+                    r + dr == ROWS or c + dc == COLS or
+                    (r + dr, c + dc) in visit or grid[r + dr][c + dc] == 1):
+                    continue
+                queue.append((r + dr, c + dc))
+                visit.add((r + dr, c + dc))
+        length += 1
+```
+
+<img width="595" alt="Screenshot 2024-11-25 at 03 20 04" src="https://github.com/user-attachments/assets/3df553c3-e1a4-4c50-b82e-4bd403e45196">
+
+Complexity
+- Time: $O_t(n*m)$
+- Space: $O_s(n*m)$
+
+Common Qs
+- [Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/description/)
+- [Rotting Oranges](https://neetcode.io/problems/rotting-fruit)
+
+## Adjacency List
 
 # Brainstorming steps
 1. What can be constraints? Any assumptions?
