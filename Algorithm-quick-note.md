@@ -1353,6 +1353,118 @@ Common Qs
 - [Rotting Oranges](https://neetcode.io/problems/rotting-fruit)
 
 ## Adjacency List
+- Unlike matrix graph, no need to worry about going out of bounds.
+- Use `haspmap = { "vertex": [neighbors(=vertices)] }`, assuming all values of keys are unique.
+
+```python
+# ------- Adjacency List -------
+# implementation of adjacency list
+
+# GraphNode used for adjacency list
+class GraphNode:
+    def __init__(self, val):
+        self.val = val
+        self.neighbor = []
+
+# Or use a HashMap
+adjList = { "A": [], "B": [] }
+
+# Given directed edges, build an adjacency list
+edges = [["A", "B"], ["B", "C"], ["B", "E"], ["C", "E"], ["E", "D"]]
+
+adjList = {}
+
+for src, dst in edges:
+    if src not in adjList:
+        adjList[src] = []
+    if dst not in adjList:
+        adjList[dst] = []
+    adjList[src].append(dst)
+```
+
+### DFS on an adjacency list
+Say we want to count the number of paths that lead from a source to destination.
+
+```python
+# DFS on an adjacency list
+def dfs(node, target, adjList, visit):
+    """
+    i. Recursively run DFS until we reach the target node.
+       --> return `1` after reaching
+    ii. Once found a path, backtrack by removing nodes from
+        visit hashmap and return count
+    """
+    if node in visit:
+        return 0
+    if node == target:
+        return 1
+    
+    count = 0
+    visit.add(node)
+    # recursively fun DFS until we reach the target
+    for neighbor in adjList[node]:
+        count += dfs(neighbor, target, adjList, visit)
+    # once found a path, backtrack
+    visit.remove(node)
+
+    return count
+```
+
+Complexity
+- Time: $O_t(N^v)$, where $N$ and $v$ are # of edges and height of the tree.
+  - Very inefficient; exponential growth
+
+### BFS on an adjacency list
+Say we want to find the shortest path from node to target. <br/>
+--> We keep increasing the length at each level until we find the target vertex.
+
+```python
+# BFS on an adjacency list
+# Shortest path from node to target
+def bfs(node, target, adjList):
+    """
+    Keep increasing the length at each level, 
+    until we find the target vertex.
+
+    i. Set and initialise variables: length, queue, visit
+    ii. Run BFS as long as queue is not empty
+        - Pop node (starting point) from queue
+        - If node has neighbor that we haven't visited,
+          add to `visit` and `queue`
+        - When moving to next level, increment length by 1
+        - When curr == target, return length
+    """
+    length = 0
+    queue = deque()
+    queue.add(node)
+    visit = set()
+    visit.add(node)
+
+    while queue:
+        for i in range(len(queue)):
+            curr = queue.leftpop()
+            if curr == target:
+                return length
+            
+            for neighbor in adjList[curr]:
+                if neighbor not in visit:
+                    visit.add(neighbor)
+                    queue.append(neighbor)
+        
+        length += 1
+    return length
+```
+
+Complexity
+- Time: $O_t(V+E)$ where $V$ and $E$ are # of vertices and edges.
+
+Common Qs
+- [Clone Graph](https://neetcode.io/problems/clone-graph)
+- [Course Schedule](https://neetcode.io/problems/course-schedule)
+
+### Summary
+- Matrix vs Adjacency
+- Matrix DFS/BFS vs Adjacency DFS/BFS (&Big-O)
 
 # Brainstorming steps
 1. What can be constraints? Any assumptions?
