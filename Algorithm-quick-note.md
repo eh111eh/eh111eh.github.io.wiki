@@ -1235,9 +1235,74 @@ class GraphNode:
 ## Matrix DFS, BFS
 
 ### Matrix - DFS
+- We move in all four directions: up, down, left and right.
+- DFS is recursive in nature.
+
+Say our question is:
+```
+Q: Count the unique paths from the top left to the bottom right.
+A single path may only move along 0's and can't visit the same cell more than once.
+
+matrix = [[0,0,0,0],
+          [1,1,0,0],
+          [0,0,0,1],
+          [0,1,0,0]]
+```
+
+Base cases
+1. A unique path doesn't exist: return `0`
+- Going out of bounds: `c` / `r` becomes negative OR go goes beyond the length of matrix.
+- Already visited that coordinate; hash set
+- Coordinate `1`.
+
+2. A unique path does exist: return `1`
+- Path exists from `matrix[0][0]` to `matrix[3][3]`
+- increment the total number of valid paths by 1
+
+Think of this practice code (especially backtrack) carefully:
+```python
+# Matrix (2D Grid)
+grid = [[0, 0, 0, 0],
+        [1, 1, 0, 0],
+        [0, 0, 0, 1],
+        [0, 1, 0, 0]]
+
+# Count paths (backtracking)
+def dfs(grid, r, c, visit):
+    ROWS, COLS = len(grid), len(grid[0])
+    if (min(r, c) < 0 or
+        r == ROWS or c == COLS or
+        (r, c) in visit or grid[r][c] == 1):
+        return 0
+    if r == ROWS - 1 and c == COLS - 1:
+        return 1
+
+    visit.add((r, c))
+
+    count = 0
+    count += dfs(grid, r + 1, c, visit)
+    count += dfs(grid, r - 1, c, visit)
+    count += dfs(grid, r, c + 1, visit)
+    count += dfs(grid, r, c - 1, visit)
+
+    visit.remove((r, c))
+    return count
+```
+
+Complexity
+- Time: $O_t(n*m)$, where $n$, $m$ are # of rows and columns.
+- Space: $O_s(4^(nm))$
+
+Common Qs
+- [Number of Islands](https://neetcode.io/problems/count-number-of-islands)
+- [Max Area of Island](https://neetcode.io/problems/max-area-of-island)
+
+### Matrix - BFS
 
 
-### Brainstorming steps
+
+
+# Brainstorming steps
 1. What can be constraints? Any assumptions?
 2. Example input/output & edge cases
 3. Design of the algorithm - Verbally/visually explain it before actually coding it up
