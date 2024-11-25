@@ -1161,7 +1161,7 @@ def targetSum(nums, target):
 
 # Graphs
 - well-known graph algorithms for distance, search, connectivity, cycle-detection.
-- 3 basic ways to represent a graph in memory: objects, pointers, matrix, adjacency list.
+- 3 basic ways to represent a graph in memory: objects & pointers, matrix, adjacency list.
 -  basic graph traversal algorithms, breadth-first search and depth-first search.
 
 ### Brainstorming steps
