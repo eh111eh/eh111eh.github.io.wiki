@@ -1200,9 +1200,9 @@ grid = [[0, 0, 0, 0],
 
 ```python
 adjMatrix = [[0, 0, 0, 0],
-            [1, 1, 0, 0],
-            [0, 0, 0, 1],
-            [0, 1, 0, 0]]
+             [1, 1, 0, 0],
+             [0, 0, 0, 1],
+             [0, 1, 0, 0]]
 
 # an edge exists from v1 to v2
 adjMatrix[v1][v2] = 1
@@ -1291,7 +1291,7 @@ def dfs(grid, r, c, visit):
 
 Complexity
 - Time: $O_t(n*m)$, where $n$, $m$ are # of rows and columns.
-- Space: $O_s(4^(nm))$
+- Space: $O_s(4^{nm})$
 
 Common Qs
 - [Number of Islands](https://neetcode.io/problems/count-number-of-islands)
@@ -1463,8 +1463,16 @@ Common Qs
 - [Course Schedule](https://neetcode.io/problems/course-schedule)
 
 ### Summary
-- Matrix vs Adjacency
+- Matrix vs Adjacency List
+  - Matrix: Every coordinate of matrix works as a node/vertex
+  - Adjacency List: Use hash map to store vertex and its neighbors
+
 - Matrix DFS/BFS vs Adjacency DFS/BFS (&Big-O)
+
+|                |            DFS          |          BFS         |
+| -------------- | ----------------------- | -------------------- | 
+|     Matrix     | $O_t(n*m), O_s(4^{nm})$ | $O_t(n*m), O_s(n*m)$ |
+| Adjacency List |    $O_t(N^V), O_s(N)$   | $O_t(V+E), O_s(V+E)$ |
 
 # Brainstorming steps
 1. What can be constraints? Any assumptions?
