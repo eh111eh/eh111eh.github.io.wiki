@@ -1164,6 +1164,79 @@ def targetSum(nums, target):
 - 3 basic ways to represent a graph in memory: objects & pointers, matrix, adjacency list.
 -  basic graph traversal algorithms, breadth-first search and depth-first search.
 
+## Basics
+
+Graph consists of:
+- Vertices: which is referred to as nodes in trees/linked lists.
+- Edges: pointers connecting nodes.
+- *Complete graph*: a graph with $V$ vertices and $V^2$ edges.
+
+$$E <= V^2,$$
+where $E$ is the number of edges and $V$ is the number of vertices, assuming no duplicate edges.
+
+| Directed Graph                             |      Undirected Graph   |
+| ------------------------------------------ | ----------------------- |
+| Pointers connecting edges have a direction | Edges have no direction |
+| trees, linked lists                        |                         |
+
+Common Formats of Graphs: Matrix, Adjacency Matrix, Adjacency List
+1. Matrix
+- $O_s(n*m)$, where $n, m$ are # of rows and columns 
+- `0`s are vertices.
+
+```python
+grid = [[0, 0, 0, 0],
+        [1, 1, 0, 0],
+        [0, 0, 0, 1],
+        [0, 1, 0, 0]]
+```
+<img width="440" alt="Screenshot 2024-11-25 at 01 41 54" src="https://github.com/user-attachments/assets/19062f24-e72a-4acc-9a91-855bd033fa06">
+
+
+2. Adjacency Matrix
+- Index of the array represents a vertex itself.
+- Always square matrix
+- $O_s(V^2)$, where $V$ is # of vertices.
+
+```python
+adjMatrix = [[0, 0, 0, 0],
+            [1, 1, 0, 0],
+            [0, 0, 0, 1],
+            [0, 1, 0, 0]]
+
+# an edge exists from v1 to v2
+adjMatrix[v1][v2] = 1
+
+# an edge exists from v2 to v1
+adjMatrix[v2][v1] = 1
+
+# No edge exists from v1 to v2
+adjMatrix[v1][v2] = 0
+
+# No edge exists from v2 to v1
+adjMatrix[v2][v1] = 0
+```
+
+<img width="580" alt="Screenshot 2024-11-25 at 01 53 48" src="https://github.com/user-attachments/assets/333d9c05-7ea3-458b-8a10-4e1ccdbd5c5d">
+
+
+3. Adjacency List
+- More space efficient compared to an adjacency matrix.
+- $O_s(V+E)$
+
+```python
+# GraphNode used for adjacency list
+class GraphNode:
+    def __init__(self, val):
+        self.val = val
+        self.neighbors = []
+```
+
+## Matrix DFS, BFS
+
+### Matrix - DFS
+
+
 ### Brainstorming steps
 1. What can be constraints? Any assumptions?
 2. Example input/output & edge cases
