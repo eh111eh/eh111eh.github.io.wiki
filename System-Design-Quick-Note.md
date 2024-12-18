@@ -61,6 +61,7 @@ Three points to consider: Moving data, Storing data, Transforming data
 
 Good design consider: Availability, Reliability, Fault Tolerance, Redundancy, Throughput, and Latency.
 
+### Availability
 $$Availability=\frac{uptime}{uptime + downtime}$$
 - Downtime: planned vs unplanned
   - Planned downtime: software update, verification, or back-up
@@ -68,20 +69,25 @@ $$Availability=\frac{uptime}{uptime + downtime}$$
 - A good target availability: 99.999% (five 9s)
 - Availability measure can be used to define SLOs (objective), SLAs (agreement)
 
-- Reliability: System's ability to perform its intended functions without failure or errors over a specified period of time.
+### Reliability
+System's ability to perform its intended functions without failure or errors over a specified period of time.
 
-- Fault Tolerance: How well the system can detect and heal itself from a problem.
+### Fault Tolerance
+How well the system can detect and heal itself from a problem.
 
-- Redundancy: To have fault tolerance, we can have a redundant server.
+### Redundancy
+To have fault tolerance, we can have a redundant server.
 
-- Throughput: The amount of data or operations we can handle over some period of time.
-  - Can be improved by horizontal scaling.
-  - Different throughput measure:
-    - \# of requests/second: Measures how often the server is contacted.
-    - queries/second: Measures how often the data is accessed or manipulated.
-    - bytes/second: Measures how much data is moved or processed.
+### Throughput
+The amount of data or operations we can handle over some period of time.
+- Can be improved by horizontal scaling.
+- Different throughput measure:
+  - \# of requests/second: Measures how often the server is contacted.
+  - queries/second: Measures how often the data is accessed or manipulated.
+  - bytes/second: Measures how much data is moved or processed.
 
-- Latency: The amount of time it takes for each individual request to be completed (round trip). Reason varies from networks to RAM, cache, etc.
+### Latency
+The amount of time it takes for each individual request to be completed (round trip). Reason varies from networks to RAM, cache, etc.
 
 # Networking
 
