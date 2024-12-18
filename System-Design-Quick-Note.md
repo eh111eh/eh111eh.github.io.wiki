@@ -51,7 +51,7 @@ $\rightarrow$ Quantum computing, qubit, ...
   - Metrics service: Collect data from different resources, CPU, network traffic, etc, and give insight for server's behaviour and identify potential bottlenecks.
 - Alerts: Whenever a certain metric fails to meet the target, the developers receive a push notification.
 
-**Todo: Add my another summary note in ipad for detailed picture**
+**To-Do: Add my other summary note saved in the iPad to here for a more detailed overview.**
 
 ## Design Requirements
 
