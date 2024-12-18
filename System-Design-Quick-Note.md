@@ -1,13 +1,52 @@
-## Background
+# Background
+## Computer Architecture
+1 Byte = 8 bits (0 or 1)
+<img width="470" alt="Screenshot 2024-12-18 at 20 02 42" src="https://github.com/user-attachments/assets/3fc8e67b-3b4b-4d91-a8b6-228330cf92e1" />
 
-## Networking
+### Disk
+- Persistent: data is persisted regardless of the state of the machine (turned on/off).
+- Memory: TBs, Speed: $\frac{1}{10^3}$ seconds.
+- Types: HDD vs SSD
 
-## APIs
+  |    HDD     |     SSD      |
+  | ---------- | ------------ |
+  | Mechanical | Electronical |
+  |   Slower   |    Faster    |
+  | Read/write |   Read/write |
 
-## Caching
+### RAM
+- Not persistent (volatile), a lot smaller size than disk.
+- Memory: GBs/MBs (), Speed: 10-100 times faster than disk.
+- RAM and disk don't directly communicate with each other, but reply on CPU to facilitate data transfer between them.
 
-## Proxies
+### CPU
+- All computations are done.
+- Read/write from the RAM/disk: <br/>
+  i. We write a code and run. <br/>
+  ii. CPU translates the code into binary instructions (bytes) in RAM. <br/>
+  iii. CPU executes these instructions and manipulates any data stored in either RAM or disk as instructed. <br/>
 
-## Storage
+### Caches
+- Whenever the read operation is requested, the cache is checked before RAM/disk.
+  - If data requested is in the cache and is unchanged: data fetched from the cache (FASTER).
+  - If not in cache, data fetched from RAM/disk.
+- Memory: KBs, Speed: nanoseconds.
 
-## Big Data
+### Moore's Law
+While the number of transistors doubles, the cost of computers tends to cut in half. But recently, the transistors number and computer speed are plateau.
+
+$\rightarrow$ Quantum computing, qubit, ...
+
+## Application Architecture
+
+# Networking
+
+# APIs
+
+# Caching
+
+# Proxies
+
+# Storage
+
+# Big Data
