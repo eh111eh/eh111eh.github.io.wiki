@@ -38,6 +38,23 @@ While the number of transistors doubles, the cost of computers tends to cut in h
 $\rightarrow$ Quantum computing, qubit, ...
 
 ## Application Architecture
+<img width="563" alt="Screenshot 2024-12-18 at 21 03 24" src="https://github.com/user-attachments/assets/6ea6187a-aa84-4c10-a145-34d979844911" />
+
+- Build & deploy code in CI/CD.
+- Server and a storage (database, cloud etc) are connected through a network.
+- Scaling
+  - Vertical scaling: Upgrading components within the same computer, easier solution for simple applications.
+  - Horizontal scaling: Having multiple servers, more preferred but require more engineering effort.
+- Servers interact with external servers through APIs.
+- Logging and Metrics
+  - Logging service: Give developer a log of all the activity that happened. For better reliability, commonly written to another external server.
+  - Metrics service: Collect data from different resources, CPU, network traffic, etc, and give insight for server's behaviour and identify potential bottlenecks.
+- Alerts: Whenever a certain metric fails to meet the target, the developers receive a push notification.
+
+**Todo: Add my another summary note in ipad for detailed picture**
+
+## Design Requirements
+
 
 # Networking
 
