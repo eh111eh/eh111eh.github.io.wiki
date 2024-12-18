@@ -54,7 +54,34 @@ $\rightarrow$ Quantum computing, qubit, ...
 **To-Do: Add my other summary note saved in the iPad to here for a more detailed overview.**
 
 ## Design Requirements
+Three points to consider: Moving data, Storing data, Transforming data
+- Moving data: local data movement < data movement between clients/servers that are geographically dispersed.
+- Storing data: we choose how we store data (databases, blob stores, file systems, distributed file systems, ...) and which way will be the most efficient (array, BST, ...).
+- Transforming data: ex, we are given some medical records, and we want to filter the patients by age.
 
+Good design consider: Availability, Reliability, Fault Tolerance, Redundancy, Throughput, and Latency.
+
+$$Availability=\frac{uptime}{uptime + downtime}$$
+- Downtime: planned vs unplanned
+  - Planned downtime: software update, verification, or back-up
+  - Unplanned downtime: software failure, natural disaster
+- A good target availability: 99.999% (five 9s)
+- Availability measure can be used to define SLOs (objective), SLAs (agreement)
+
+- Reliability: System's ability to perform its intended functions without failure or errors over a specified period of time.
+
+- Fault Tolerance: How well the system can detect and heal itself from a problem.
+
+- Redundancy: To have fault tolerance, we can have a redundant server.
+
+- Throughput: The amount of data or operations we can handle over some period of time.
+  - Can be improved by horizontal scaling.
+  - Different throughput measure:
+    - \# of requests/second: Measures how often the server is contacted.
+    - queries/second: Measures how often the data is accessed or manipulated.
+    - bytes/second: Measures how much data is moved or processed.
+
+- Latency: The amount of time it takes for each individual request to be completed (round trip). Reason varies from networks to RAM, cache, etc.
 
 # Networking
 
