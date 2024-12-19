@@ -222,7 +222,17 @@ With SSL/TLS, web data remains inaccessible and unalterable by unauthorized part
 - HTTPS = HTTP + TLS
 
 ## WebSockets
+WebSocket is a protocol that facilitates two-way communication between a client and a server $\rightarrow$ back-and-forth data transmission & real-time updates.
+- Commonly used in chat/live streaming/real-time gaming apps.
+- Establishing a WebSocket connection: <br/>
+  1. Client sends a **WebSocket Handshake request** (=HTTP upgrade request with some special headers). <br/>
+  2. Server response (Handshake Response): If server supports WebSocket protocol and is willing to accept the connection, return status code 101. <br/>
+  3. Data transfer: The client and server send data between each other in real time. <br/>
 
+- WebSocket connections use port 80 (=HTTP), WebSocket Secure connections use port 443 (=HTTPS).
+- Only only devices/browsers, but also the network should support WebSocket connections.
+
+## API Paradigms
 
 # Caching
 
