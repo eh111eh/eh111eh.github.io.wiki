@@ -364,6 +364,24 @@ Is a system that determines which items to remove from the cache when the cache 
   - Practice problem [leetcode #460 LFU Cache](https://leetcode.com/problems/lfu-cache/description/)
 
 ## CDN (Content Delivery Network)
+CDN is a group of cache servers that are located around the world.
+- Data can be accessed faster from CDN than origin server.
+- It speeds up content delivery and reduces load on original server, hence saves bandwidth.
+- Content stored in CDN should be static: HTML, CSS, static JS (`main`), images, videos.
+  - But modern edge servers can store dynamic content.
+
+### Push CDN
+Once new data is added to origin server, it's immediately pushed to all cache servers.
+- Only efficient when the added content is efficient, so many users request it.
+
+### Pull CDN
+If the data is requested by a client, cache server is checked first, and if the data is not found, cache server retrieve it from the origin server and cache it for future requests.
+- Efficient in a scenario that tons of data is generated every second.
+- Different CDNs located in different regions will have different content.
+
+In HTTP Headers (response),
+- If cache-control attribute is set to "public", it means the content can be cached by CDN. If it's set to "private", it means CDN is not allowed to cache the content.
+- If request URL is set to `~~cdn~~`, it means the content is loaded from CDN, not origin server.
 
 # Proxies
 
