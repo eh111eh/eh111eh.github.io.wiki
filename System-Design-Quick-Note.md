@@ -17,7 +17,7 @@
 
 ### RAM
 - Not persistent (volatile), a lot smaller size than disk.
-- Memory: GBs/MBs (), Speed: 10-100 times faster than disk.
+- Memory: GBs/MBs, Speed: 10-100 times faster than disk.
 - RAM and disk don't directly communicate with each other, but reply on CPU to facilitate data transfer between them.
 
 ### CPU
@@ -379,8 +379,8 @@ If the data is requested by a client, cache server is checked first, and if the 
 - Efficient in a scenario that tons of data is generated every second.
 - Different CDNs located in different regions will have different content.
 
-In HTTP Headers (response),
-- If cache-control attribute is set to "public", it means the content can be cached by CDN. If it's set to "private", it means CDN is not allowed to cache the content.
+In HTTP Headers,
+- If cache-control (response) attribute is set to "public", it means the content can be cached by CDN. If it's set to "private", it means CDN is not allowed to cache the content.
 - If request URL is set to `~~cdn~~`, it means the content is loaded from CDN, not origin server.
 
 # Proxies
