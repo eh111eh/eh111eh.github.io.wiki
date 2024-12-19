@@ -233,6 +233,90 @@ WebSocket is a protocol that facilitates two-way communication between a client 
 - Only only devices/browsers, but also the network should support WebSocket connections.
 
 ## API Paradigms
+API is a set of definitions and protocols for building and integrating application software.
+
+### REST APIs
+REST APIs are the type of API architecture that communicates through HTTP requests to perform standard database functions like CRUD within a resource.
+- REST APIs require a client-server architecture
+  - It enables independent development and updates for both the client and server.
+- REST APIs are Stateless
+  - Each client request must have all necessary information to understand/process the request.
+  - Server shouldn't retain any previous client requests.
+  - Works well with horizontal scaling: No need to manage/update servers.
+- Pagination: `https://youtube.com/videos?offset=10&limit=10`
+
+JSON
+- Widely used data format in web operation.
+- key-value pairs in double quotes (string)
+```json
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "isAlive": true,
+  "age": 27,
+  "address": {
+    "streetAddress": "21 2nd Street",
+    "city": "New York",
+    "state": "NY",
+    "postalCode": "10021-3100"
+  },
+  "phoneNumbers": [
+    {
+      "type": "home",
+      "number": "212 555-1234"
+    },
+    {
+      "type": "office",
+      "number": "646 555-4567"
+    }
+  ],
+  "children": ["Catherine", "Thomas", "Trevor"],
+  "spouse": null
+}
+```
+- Common challenges: Over-fetching, Under-fetching
+
+### GraphQL APIs
+This architecture deals with over/under fetching issues of REST APIs. Clients can precisely specify the required data within a single request, regardless of how the data is structured on the server.
+- Operations: Queries & Mutations
+  - Queries: Retrieve data.
+  - Mutations: Modify data on the server.
+- Operation through a single endpoint, typically HTTP POST endpoint.
+- Particularly advantageous in mobile applications or under slower network conditions.
+
+<div style="display: flex; justify-content: space-around;">
+  <img src="https://github.com/user-attachments/assets/9f5c85cc-1953-4514-ae77-9011089ecc71" alt="graphql-api" width="400">
+  <img src="https://github.com/user-attachments/assets/c46de9a8-03b0-4fba-a0f0-f13af343bb57" alt="rest-api" width="400">
+</div>
+
+### gRPC APIs
+gRPC Remote Procedure Call provides bi-directional communication.
+- Built on top of HTTP/2.
+- Commonly used for server-server communication: Faster than REST APIs since gPRC uses protocol buffers, not JSON.
+- Provide streaming (! But not compatible with WebSockets !).
+
+Actual gRPC API
+```protobuf
+// The greeter service definition.
+service Greeter {
+  // Sends a greeting
+  rpc SayHello (HelloRequest) returns (HelloReply) {}
+  rpc SayHelloAgain (HelloRequest) returns (HelloReply) {}
+}
+
+// The request message containing the user's name.
+message HelloRequest {
+  string name = 1;
+}
+
+// The response message containing the greetings
+message HelloReply {
+  string message = 1;
+}
+```
+
+## API Design
+
 
 # Caching
 
