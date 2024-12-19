@@ -316,7 +316,14 @@ message HelloReply {
 ```
 
 ## API Design
+- Don't have conflicting end-points, be backwards compatible, and provide pagination.
+- API providers can release new versions: Deprecate old API keys and issue and generate new ones for the client.
 
+Good APIs to look over
+- Twitter's REST API
+- [Reddit](https://www.reddit.com/dev/api/)
+- [Instagram](https://developers.facebook.com/docs/)
+- [Stripe](https://docs.stripe.com/api)
 
 # Caching
 
