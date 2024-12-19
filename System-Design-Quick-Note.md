@@ -326,6 +326,30 @@ Good APIs to look over
 - [Stripe](https://docs.stripe.com/api)
 
 # Caching
+Caching: Process of making copies of data from RAM/disk into CPU's cache memory.
+- Advantage: FAST
+- Cache capacity is restricted: OS makes thoughtful decisions what data to store in cache.
+
+Steps that client follows to load a resource
+1. Check the memory cache
+2. Check the disk cache
+3. Network request (to server): if resource not in memory/disk
+
+- Cache hit: Cached file found
+- Cache miss: Cached file not found
+
+$$\text{cache hit ratio} = \frac{\text{no. of cache hits}}{\text{no. of cache hits} + \text{no. of cache misses}}$$
+
+- Higher ratio is preferable.
+
+## Different caching modes (in server perspective)
+### Write-around cache
+We skip the cache and write the data to primary storage (disk) $\rightarrow$ Create tweet.
+When we receive get request to read some tweets, we expect cache miss and copy the tweet from the disk to memory.
+
+### Write-through cache
+
+### Write-back cache
 
 # Proxies
 
