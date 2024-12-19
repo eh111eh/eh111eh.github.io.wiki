@@ -342,14 +342,28 @@ $$\text{cache hit ratio} = \frac{\text{no. of cache hits}}{\text{no. of cache hi
 
 - Higher ratio is preferable.
 
-## Different caching modes (in server perspective)
-### Write-around cache
-We skip the cache and write the data to primary storage (disk) $\rightarrow$ Create tweet.
-When we receive get request to read some tweets, we expect cache miss and copy the tweet from the disk to memory.
+### Different caching modes (in server perspective)
+- Write-around cache
+  - We skip the cache (memory) and write the data to primary storage (disk) $\rightarrow$ Create tweet.
+  - When we receive get request to read some tweets, we expect cache miss, copy the tweet from the disk to cache (memory), and return to users.
+- Write-through cache
+  - We immediately write the data to cache (memory) and then write to the storage.
+- Write-back cache
+  - Must faster, less reliable.
+  - We write the data to the cache and respond to users, and periodically copy the data from cache to storage.
 
-### Write-through cache
+### Eviction Policies
+Is a system that determines which items to remove from the cache when the cache is full and new items are being added.
+- FIFO (First In First Out)
+- LRU (Least Recently Used)
+  - Use hashmap, doubly linked list
+  - Practice problem [leetcode #146 LRU Cache](https://leetcode.com/problems/lru-cache/description/)
+- LFU (Least Frequently Used) <br/>
+  i. Implemented using `key-value` pairs: key = item, value = frequency of its usage. <br/>
+  ii. Remove the item with the smallest frequency. <br/>
+  - Practice problem [leetcode #460 LFU Cache](https://leetcode.com/problems/lfu-cache/description/)
 
-### Write-back cache
+## CDN (Content Delivery Network)
 
 # Proxies
 
