@@ -384,6 +384,43 @@ In HTTP Headers,
 - If request URL is set to `~~cdn~~`, it means the content is loaded from CDN, not origin server.
 
 # Proxies
+Proxy is an intermediary in network communication.
+- Provide privacy
+- Increase efficiency through caching
+- Allow control over network traffic
+
+### Forward vs Reverse Proxy
+<img src="https://github.com/user-attachments/assets/dff2ae79-3ab3-4485-99dc-b17f99ad1396" alt="proxy-types" width="400">
+
+Forward proxy hides the client information (IP) from server.
+- ex. When using VPN to watch youtube in some blocked countries.
+
+Reverse proxy hides the destination server from clients.
+- Protect servers from attacks like DDoS.
+- ex. CDN
+
+### Load Balancers
+It distributes the traffic across multiple servers that are horizontally scaled.
+- Round Robin
+  - Distribute the traffic in a sequential manner.
+  - Traffic is equally distributed $\rightarrow$ prevent overloading.
+- Weighted Round Robin
+  - Network traffic gets distributed based on the computational power of each server: server A with 50% weight, B and C with 25% weight each.
+- Least number of connections
+  - Useful when requests processed by server take very different amount of time or characteristics.
+  - It assigns new requests to the server with the fewest active connections.
+- User location
+  - Load balancer routes the user's request to the corresponding server that is geographically closest to them.
+  - Reduce latency
+
+Layer 4 vs Layer 7 Load Balancing
+- Layer 4: Route traffic based on layer 4 data, i.e., IP, TCP port
+- Layer 7: Route traffic based on the contents of the requests.
+  - Analyse HTTP headers, methods, or body content.
+  - More flexible, slower
+
+Additional resources for load balancers: [Maglev](https://research.google/pubs/maglev-a-fast-and-reliable-software-network-load-balancer/), [Nginx](https://www.f5.com/go/product/welcome-to-nginx), Cloud load balancers provided by AWS/GCP.
+
 
 # Storage
 
