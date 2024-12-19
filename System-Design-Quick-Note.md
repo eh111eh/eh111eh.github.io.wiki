@@ -166,6 +166,63 @@ HTTP and HTTPS default to certain port numbers, 80 and 443 respectively, so port
 However, for non-standard port like 8080, it must be specified in the URL like `localhost:8080`.
 
 # APIs
+## HTTP
+### Client-Server Model
+- Client (caller): App/system that accesses a service made available by a server.
+- Server (callee): Computer/device/software that provides resources, data, services, or functionality to the client.
+
+Client and server are interchangeable: P2P, Google, etc.
+
+### RPCs: Remote Procedure Call
+It provides the ability for a program to perform "functions" on a separate machine (without executing codes).
+
+### HTTP
+Built on top of IP, TCP -- request/response protocol.
+- It tells how data should be formatted/transmitted over the web and how servers/browsers should respond to different commands.
+- Once a browser receives the HSTS policy through an HTTPS response header, it'll automatically upgrade all subsequent HTTP requests to HTTPS for added security.
+
+<img src="https://github.com/user-attachments/assets/43fead4b-7c77-4f85-bd60-a409c4bc069d" alt="http-request" width="500">
+
+- Request Method: Indicate the desired action to be performed on the provided resource.
+  - PUT method is idempotent: When the same PUT request is repeated, the outcome remains consistent.
+  - DELETE method is idempotent: First call return a status code 200 (ok) and any additional delete calls will return 404 (not found).
+
+  |   Method  |  Action  |  Idempotent?  |
+  | --------- | -------- | ------------- |
+  |    GET    |  Retrieve resource  |  O  |
+  |    POST   |  Send data to create a new resource  |  X  |
+  |    PUT    |  Update  |  O  |
+  |   DELETE  |  Delete  |  O  |
+
+- Request URL/URI: Specify where the request should be made. It can contain the path `/result` and parameter `?search_query=neetcode`.
+- Headers: Provide additional information about the request.
+  - HTTP Request Headers: Type of data the client can accept.
+  - HTTP Response Headers: Set cookies (Set-Cookies), specify caching behaviour (Cache-control), Content-Type (i.e., `text/html`)
+- Body: Only POST or PUT contains the body(=data).
+
+**HTTP Status Codes** inform the state of client's requests.
+- **Information responses (100-199)**: Client's request is received and being processed.
+   - `100 Continue`: "Everything is in order so far"
+   - `101 Switching Protocols`: "Server is switching to a different protocol"
+- **Successful responses (200-299)**
+   - `200 OK`
+   - `201 Created`: Request has succeeded, resulting in the creation of a new resource.
+- **Redirection messages (300-399)**: Requested resource has been assigned a new permanent URL.
+   - `300 Multiple Choices`: Request has more than one possible response.
+   - `301 Moved Permanently`: Requested resource has been permanently moved to a new location.
+- **Client error responses (400-499)**
+   - `400 Bad Request`: Request is invalid or cannot be understood.
+   - `401 Unauthorized`: Client attempts to access a protected resource without proper authentication or authorization.
+- **Server error responses (500-599)**: Error has occurred on the server side.
+
+### SSL/TLS
+We need SSL/TLS because HTTP is vulnerable to man-in-the-middle (MITM) attacks. Web data is accessible and alterable by anyone.
+
+With SSL/TLS, web data remains inaccessible and unalterable by unauthorized parties.
+- HTTPS = HTTP + TLS
+
+## WebSockets
+
 
 # Caching
 
