@@ -106,6 +106,64 @@ IP Address: Distinct numeric identifier for every device connected to a computer
   - IP Header: Source & destination IP addresses.
   - TCP: Ensure data packets arrive in the right sequence, TCP packet's payload (data) contains both HTTP header, HTTP payload.
 
+Public vs Private network
+- Public IP address: Supplied by ISP, reachable from any device on the internet $\rightarrow$ utilised to communicate between separate networks.
+- Private IP address: Only reachable within a LAN.
+
+Static vs Dynamic IP addresses
+- Dynamic IP: Temporary IP addresses, reducing the need for manual configuration. Commonly used for ***clients*** due to its better adaptability in managing the restricted pool of available IP.
+- Static IP: Require manual configuration, commonly used for servers.
+
+Ports: numeric identifier that distinguishes between multiple applications/services running on a single device.
+|   #  | Protocol | Transport protocol |  Role  |
+| ---- | -------- | ------------------ | ------ |
+|  80  |   HTTP   |        TCP         | Web       |
+|  443 |   HTTPS  |        TCP         | Secured web (SSL)       |
+|  110 |   POP3   |        TCP         | Post office       |
+|  25  |   SMTP   |        TCP         | Simple mail transfer   |
+|  22  |   SSH    |        TCP         | Secure shell for secure login  |
+|  53  |   DNS    |        UDP         | Domain name server       |
+|  20  |   FTP    |        TCP         | File transfer - data   |
+
+## TCP vs UDP
+### TCP
+Ensures that any lost packets are reliably delivered by `3-way handshake`:
+- Step 1 (SYN): Client sends a segment with SYN to the server to establish a connection.
+- Step 2 (SYN + ACK): Server responds to the client request with SYN-ACK signal bits set.
+- Step 3 (ACK): Client acknowledges the response and start the actual data transfer.
+
+It guarantees reliability, but slower.
+
+### UDP
+UDP doesn't attempt to resend lost packets or reorder them
+- Fast
+- Commonly used in video streaming or gaming
+
+## DNS: Domain name system
+<img src="https://github.com/user-attachments/assets/abe84224-cbaa-4f03-85c9-1d89684ff80e" alt="IMG_B95DCD61F498-1" width="400">
+
+- DNS is managed by ICANN: ICANN resell the domain names to domain registrars like GoDaddy, Google Domains, etc.
+- DNS records: Store information about domain/subdomain.
+- If a server has a static IP address, local computer store that IP in cache/memory: speed $\uparrow$
+
+### Anatomy of a URL
+<div style="display: flex; justify-content: space-around;">
+  <img src="https://github.com/user-attachments/assets/9ba8df71-22bb-4cfa-aed4-18b1b73d1dca" alt="https" width="400">
+  <img src="https://github.com/user-attachments/assets/b3a43860-3210-4f05-a5ef-3cc75b13503c" alt="ftp" width="400">
+  <img src="https://github.com/user-attachments/assets/8439d7d1-00af-4746-8ef4-6a7dff34a977" alt="ssh" width="400">
+</div>
+
+- `ftp://`: To access files & directories on remote servers.
+- `ssh://`: For secure remote connections to servers/computers.
+
+### Top level domain (TLD)
+Categorize and classify websites based on their intended purpose or industry.
+- `.com` for commercial websites, `.io` for tech companies.
+
+### Ports
+HTTP and HTTPS default to certain port numbers, 80 and 443 respectively, so port # is not specified in a URL.
+
+However, for non-standard port like 8080, it must be specified in the URL like `localhost:8080`.
 
 # APIs
 
