@@ -1,7 +1,7 @@
 # Background
 ## Computer Architecture
 1 Byte = 8 bits (0 or 1)
-<img width="470" alt="Screenshot 2024-12-18 at 20 02 42" src="https://github.com/user-attachments/assets/3fc8e67b-3b4b-4d91-a8b6-228330cf92e1" />
+<img width="462" alt="Screenshot 2024-12-19 at 12 06 05" src="https://github.com/user-attachments/assets/fab02f6b-0129-4c14-8877-dbca9b45c755" />
 
 ### Disk
 - Persistent: data is persisted regardless of the state of the machine (turned on/off).
