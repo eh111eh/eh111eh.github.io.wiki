@@ -1,7 +1,8 @@
 # Background
 ## Computer Architecture
 1 Byte = 8 bits (0 or 1)
-<img width="462" alt="Screenshot 2024-12-19 at 12 06 05" src="https://github.com/user-attachments/assets/fab02f6b-0129-4c14-8877-dbca9b45c755" />
+
+<img width="400" alt="Screenshot 2024-12-19 at 12 06 05" src="https://github.com/user-attachments/assets/fab02f6b-0129-4c14-8877-dbca9b45c755" />
 
 ### Disk
 - Persistent: data is persisted regardless of the state of the machine (turned on/off).
@@ -90,6 +91,21 @@ The amount of data or operations we can handle over some period of time.
 The amount of time it takes for each individual request to be completed (round trip). Reason varies from networks to RAM, cache, etc.
 
 # Networking
+## Basics
+IP Address: Distinct numeric identifier for every device connected to a computer network.
+- Main types: IPv4, IPv6
+  - IPv4: 32-bit, consisting of four octets (0.0.0.0 - 255.255.255.255)
+  - IPv6: 128-bit, consisting of eight octets (`xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx`)
+
+<div style="display: flex; justify-content: space-around;">
+  <img src="https://github.com/user-attachments/assets/5d579175-6a04-464f-86c6-09c5d22be513" alt="IMG_BEC1EDC1A0AF-1" width="300">
+  <img src="https://github.com/user-attachments/assets/8a0f5c81-6d7a-4386-9f05-8803fe5482a4" alt="IMG_1D92D2C021F7-1" width="300">
+</div>
+
+- Data packet: header, data, trailer
+  - IP Header: Source & destination IP addresses.
+  - TCP: Ensure data packets arrive in the right sequence, TCP packet's payload (data) contains both HTTP header, HTTP payload.
+
 
 # APIs
 
