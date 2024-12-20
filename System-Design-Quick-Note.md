@@ -432,5 +432,66 @@ Consistent Hashing: Solution of the issue $^{*}$.
 - Caution: Prevent overflow
 
 # Storage
+## SQL
+SQL, aka relational database management systems (RDBMS), store persistent data using tables.
+
+### B+ Tree
+<img width="400" alt="Screenshot 2024-12-20 at 01 09 24" src="https://github.com/user-attachments/assets/9a352c26-a615-4563-a1fe-1df914794ad5" />
+
+- Multi-way trees that can have more than two children per node.
+- All data is stored in the leaf nodes in a sorted order.
+- Provide indexing: improve data retrieval speed
+  - But it costs additional writes and storage space for index data structure.
+  - ex. Phonebook: Pick name field as the index.
+
+### How data is stored
+SQL: data stored inside tables.
+- Primary key: Uniquely identifies each record (=row).
+
+ex. phonebook
+```sql
+CREATE TABLE People (
+    PhoneNumber int PRIMARY KEY,
+    Name varchar(100)
+)
+
+CREATE TABLE Homes (
+    PhoneNumber int,
+    Address varchar(255),
+    FOREIGN KEY (PhoneNumber) REFERENCES People(PhoneNumber)
+)
+```
+
+<img width="400" alt="Screenshot 2024-12-20 at 01 19 50" src="https://github.com/user-attachments/assets/865a78f0-03a4-4fb7-a0d9-9b4002d6ca1b" />
+
+- Foreign keys link data in one table to the data in another table.
+- In this example, each row in `Homes` table is associated with a row in the `People` table via foreign key `PhoneNumber`.
+
+### JOINS
+Joins: Way to combine records from 2+ tables based on a related column between them.
+- `PhoneNumber` in phonebook example:
+```sql
+SELECT People.name, Homes.address
+FROM People
+JOIN Homes ON People.PhoneNumber = Homes.PhoneNumber;
+```
+- It matches the `PhoneNumber` column in both `People` and `Homes` tables.
+- It returns the name (from `People`) and address (from `Homes`) for each match.
+
+### Trade-offs of RDMS (SQL)
+RDMS databases follow ACID: Atomicity, Consistency, Isolation, Durability.
+- Atomicity: All the changes within a single transaction are performed, or none of them are. `Begin` -(operations)- `Commit`
+- Consistency: Predefined rules/constraints that maintain the validity of the data throughout the execution of multiple transactions.
+- Isolation: Concurrent transactions do not interfere with each other and the effects of one transaction are isolated from other transactions until it is committed.
+  - If violate, `dirty read`: One transaction reads data from another transaction before it has committed.
+- Durability: After a transaction successfully completes, changes to data persist.
+
+
+
+
+
+
+
+
 
 # Big Data
