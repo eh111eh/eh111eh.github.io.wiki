@@ -656,10 +656,23 @@ Benefit of pub/sub
 Popular message queues: Rabbit MQ, Kafka, GCP Pub/Sub
 
 ## MapReduce
+MapReduce is a programming model coupled with a specific implementation designed for processing and generating large datasets.
 
+Batch Processing
+- Data is processed in substantial groups (batches) and all data is accumulated over a specific period.
+- Not real-time, data is already there.
+- ex. word counting
 
+Stream Processing
+- Real-time.
+- Data is processed individually in its raw, unbatched form.
+- ex. payment
 
-
-
+MapReduce Function and Implementation
+- Master Node: Manage the distribution of jobs between worker nodes.
+- Worker Nodes: Actual data processing place.
+- Map Phase: Data elements from a list of such elements are inputted, one at time, to a function called Mapper, which transforms each element individually into an output data element.
+- Shuffle and Sort Phase: Processed data (output) from map phase is aggregated together during this phase.
+- Reduce Phase: Produce a final output and write to storage/database.
 
 
