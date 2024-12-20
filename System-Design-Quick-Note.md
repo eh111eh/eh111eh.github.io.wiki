@@ -617,10 +617,14 @@ Modern databases aim tunable consistency, balancing between consistency and avai
 "Given P (a network partition), choose A (availability) or C (consistency). Else, favour Latency or Consistency."
 
 ## Object Storage
+There's no hierarchy in object storage, as opposed to a file system. Objects are stored in flat address spaces.
+- Easier scalability
+- Evolved from BLOB (Binary Large Object), commonly store images, videos, and database backups.
+- ex. AWS, S3, Google Cloud Storage.
 
-
-
-
-
+When retrieving data, a network HTTP request is made directly to the object storage to fetch the data.
 
 # Big Data
+## Message Queues
+
+## MapReduce
