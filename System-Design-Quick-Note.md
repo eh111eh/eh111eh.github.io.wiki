@@ -626,5 +626,33 @@ When retrieving data, a network HTTP request is made directly to the object stor
 
 # Big Data
 ## Message Queues
+Decouple producers (app events) and consumers (app servers), functioning as a buffer for managing surges in data.
+
+When multiple requests don't need to be processed immediately, but can be queued for later handling.
+
+<img width="400" alt="Screenshot 2024-12-20 at 04 23 31" src="https://github.com/user-attachments/assets/e499bd38-e757-4e76-b505-aa1f5b581f01" />
+
+Methods a message queue interacts with the app server.
+- Pull-Based Model: App server monitors if new message has made $\rightarrow$ If there's one, PULL message (request) from the queue.
+  - Increase latency if queue is empty.
+- Push-based Model: Queue pushes messages to the server.
+  - Possible to overload the server if rate of incoming messages is too high.
+
+When message queue dispatches a message to the server, server sends acknowledgement after processing a message. If queue doesn't receive acknowledgement from server within a specific time frame, queue resends the message.
+
+### Pub/Sub Model
+In the context of the message queue in the publisher/subscriber model, pub/sub model go through steps:
+
+1. The publisher dispatches messages to a specific queue or topic. <br/>
+2. One or more subscribers listen to the specific queue or topic. <br/>
+3. The message broker ensures all messages published to a topic are successfully delivered to all subscribers of that topic. Subscribers process messages independently and at their own pace.
+
+<img width="400" alt="Screenshot 2024-12-20 at 04 19 13" src="https://github.com/user-attachments/assets/38f25192-426a-4e8e-be1d-8bb816c8d17f" />
+
+Benefit of pub/sub
+- Able to introduce different API as a subscriber without changing pub/sub architecture.
+- Flexible, adaptable system.
+
+Popular message queues: Rabbit MQ, Kafka, GCP Pub/Sub
 
 ## MapReduce
