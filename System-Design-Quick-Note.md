@@ -592,7 +592,31 @@ Challenges
 - NoSQL, designed with horizontal scaling, is better suited for sharding.
 
 ## CAP Theorem
+C - Consistency <br/>
+A - Availability <br/>
+P - Partition Tolerance <br/>
 
+By CAP theorem, at most 2/3 guarantees simultaneously.
+- Largely applicable to NoSQL databases.
+
+- Partition Tolerance: Network is partitioned $\rightarrow$ Communication breaks between leader & follower nodes (no update), but still function.
+  - Assumed as given in CAP theorem.
+- Consistency: Uniformity of data between leader & follower nodes.
+  - When system partitioned, clients reading from follower will receive outdated data.
+- Availability: Whether system stays operational and can manage requests even amid failures.
+
+Choose availability over consistency when high availability is important.
+- ex. Uni learning management system (LMS): crucial to accept the assignment submission.
+
+Choose consistency over availability when data accuracy is important.
+- ex. Banking system, healthcare setting
+
+Modern databases aim tunable consistency, balancing between consistency and availability.
+
+### PACELC Theorem
+"Given P (a network partition), choose A (availability) or C (consistency). Else, favour Latency or Consistency."
+
+## Object Storage
 
 
 
