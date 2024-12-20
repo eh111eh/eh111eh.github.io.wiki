@@ -486,6 +486,83 @@ RDMS databases follow ACID: Atomicity, Consistency, Isolation, Durability.
   - If violate, `dirty read`: One transaction reads data from another transaction before it has committed.
 - Durability: After a transaction successfully completes, changes to data persist.
 
+## NoSQL
+- Don't organise data in tables.
+- More flexible and scalable than SQL databases, designed to overcome the limitation of SQL.
+- Mainly handle large-scale data and high-speed workloads.
+- Can be scaled horizontally.
+
+### Key-Value Databases
+Database stores a collection of key-value pairs and the key serves as a unique identifier.
+- Schemaless <br/>
+  ```
+  Key: 'user:123'
+  Value: name=John Doe, age=30, email=johndoe@example.com
+
+  Key: 'product:456'
+  Value: name=Widget, price=9.99, description=A useful widget for various purposes.
+
+  Key: 'order:789'
+  Value: customer_id=user:123, products=product:456|product:789, total_amount=29.98
+  ```
+- Example: Redis
+
+### Document Databases
+They store data as documents, i.e., JSON.
+- Flexible
+  ```json
+  {
+    "field1": {
+      "onetype" : [
+        {"id": 1, "name":"John Doe"},
+        {"id": 2, "name":"Don Joeh"},
+      ],
+      "othertype": {"id": 2, "company": "ABC"}
+      },
+      "field2": {
+      "list1": [[1,42],[2,2]]
+    }
+  }
+  ```
+- Example: MongoDB
+
+### Wide-Column Database
+They store data in columns, so each column corresponds to a specific attribute/field of the data.
+- Powerful when requiring very large scale: internet search, web messaging systems, timestamp data
+  ```
+  Row Key: Location_ID (e.g., 'location1', 'location2', etc.)
+
+  Columns:
+    - Timestamp1: Temperature1
+    - Timestamp2: Temperature2
+    - Timestamp3: Temperature3
+  ---
+  - TimestampN: TemperatureN
+  ```
+- Example: Cassandra, Google's BigTable.
+
+### Graph databases
+They use a graph like structure where each node refers to an entity.
+- Powerful when data has complex relationship and interconnectedness.
+- Example: Facebook/instagram follow, follower, mutual friends, etc.
+
+### Why we need NoSQL?
+Limitation of SQL: Scale & Restrictions (ACID).
+
+But NoSQL can split data and store them on different servers.
+- Built to handle large amount of data across multiple nodes from the ground up.
+
+Eventual Consistency
+- Leader/follower architecture.
+- Among multiple databases, one serves as a primary node.
+  - Updates/writes only possible to the primary node.
+  - Primary node (`leader`) eventually updates the rest of the nodes (`followers`).
+- It's possible that the user retrieves outdated data.
+
+## Replication and Sharding
+
+
+
 
 
 
