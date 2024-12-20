@@ -560,10 +560,38 @@ Eventual Consistency
 - It's possible that the user retrieves outdated data.
 
 ## Replication and Sharding
+### Replication
+- When a single database cannot handle all incoming requests.
+- Replica (`follower`) is hosted on a separate machine/server, kept in sync with the original database (`leader`).
+- Leader handles read/write, follower handles read only.
 
+Two replication types: Async vs Sync
+- Synchronous Replication: Every write transaction on the leader is immediately replicated on the follower.
+  - Ensure consistency, but increase latency because the client will only get feedback once replication is done.
+  - High availability.
+- Asynchronous Replication: Data replication in delay.
+  - Reduce latency, data might be stale until update.
 
+Master-Master Replication
+Multiple leaders (=masters) handle write/read transactions, and periodically update to sync each other.
+- Useful when data needs to be served in different regions.
 
+### Sharding
+When replication alone is insufficient to handle high traffic volume on a single database.
+- Divide the database into smaller shards, each hosted on a separate machine/server.
+- Each shard contains only a subset of the entire dataset.
 
+Ways to partition data into multiple shards
+- Range-based: Data split based on ranges.
+- Shard key: Chosen criterion/attribute that determines which shard each data belongs to.
+  - ex. first/last name starting with A-L or M-Z.
+- Hash (consistent hashing)
+
+Challenges
+- Very hard to maintain ACID in sharding SQL: MySQL/PostgreSQL don't inherently support sharding.
+- NoSQL, designed with horizontal scaling, is better suited for sharding.
+
+## CAP Theorem
 
 
 
