@@ -421,6 +421,15 @@ Layer 4 vs Layer 7 Load Balancing
 
 Additional resources for load balancers: [Maglev](https://research.google/pubs/maglev-a-fast-and-reliable-software-network-load-balancer/), [Nginx](https://www.f5.com/go/product/welcome-to-nginx), Cloud load balancers provided by AWS/GCP.
 
+### Consistent Hashing
+Regular Hashing: Assign the request of clients with the same IP to the same server each time.
+- Issue $^{*}$ arises if one of servers goes down: All clients can be redirected to the different server so that future requests lead to cache misses.
+
+Consistent Hashing: Solution of the issue $^{*}$.
+- Use a ring-based structure & hash function to map requests to servers.
+- If one server goes down, the requests it handled are reassigned to the next available server in a clockwise direction on the ring.
+- Advantage is, unchanged servers keep handling their requests as before even after the elimination/addition of one of them.
+- Caution: Prevent overflow
 
 # Storage
 
