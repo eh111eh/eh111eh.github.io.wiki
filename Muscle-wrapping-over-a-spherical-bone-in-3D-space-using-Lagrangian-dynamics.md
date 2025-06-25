@@ -1,4 +1,5 @@
 ## Model: Muscle wrapping over a spherical bone in 3D space using Lagrangian dynamics
+![IMG_5752](https://github.com/user-attachments/assets/989cb831-04ce-4165-819e-c2fbdd9d100e)
 
 - The bone is a fixed sphere of radius $R$ centred at the origin $O=(0,0,0)$.
 - The muscle originates from point $A \in \mathbb{R}^3$ and inserts at point $B \in \mathbb{R}^3$.
@@ -50,9 +51,9 @@ $$F = T_{in} + T_{out}$$
 ### Lagrangian
 Assuming unit mass at $P$,
 
- 
+![IMG_5749](https://github.com/user-attachments/assets/0e9a6508-55c8-41d2-a40d-9d2ff9839af1)
 
-kinetic energy in spherical coordinates is
+so kinetic energy in spherical coordinates is
 
 $$T = \frac{1}{2}m (R^2 \dot{\theta}^2+R^2 \sin^2 \theta \dot{\phi}^2)$$.
 
@@ -71,8 +72,10 @@ Using Euler-Lagrangian equations:
 $$\frac{d}{dt}(\frac{\partial L}{\partial \dot{q_i}})-\frac{\partial L}{\partial q_i}=0$$
 
 For $q_1 = \theta$:
+![IMG_5750](https://github.com/user-attachments/assets/617b5815-a987-46d0-a8e3-2b539dd98963)
 
 For $q_2=\phi$:
+![IMG_5751](https://github.com/user-attachments/assets/33b20765-24e6-4142-a3a2-f2322d1bc788)
 
-I expect coupled second-order ODEs here.
+We get coupled second-order ODEs here.
 
