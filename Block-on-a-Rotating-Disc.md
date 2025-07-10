@@ -1,6 +1,6 @@
 ## Model: Block on a Rotation Disc
 
-(schematic diagram)
+![IMG_5928](https://github.com/user-attachments/assets/0af8e7e2-3399-49ff-9da0-71b1377d092b)
 
 This is a nonholonomic system affected by friction, including Coulomb friction with the Stribeck effect, viscous friction, and other constraints.
 
