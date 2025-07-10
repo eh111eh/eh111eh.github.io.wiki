@@ -91,22 +91,22 @@ We get nonlinear coupled ODEs in $r(t)$, $\theta (t)$, with friction terms.
 ### Code
 
 ```python
-import sympy as sp
+import sympy as sm
 import sympy.physics.mechanics as me
-from sympy import *
-from sympy.physics.mechanics import CoulombKineticFriction
+# from sympy import *
+# from sympy.physics.mechanics import CoulombKineticFriction
 # me.init_vprinting()
 
 # Setup
-t = sp.Symbol('t')
+t = sm.Symbol('t')
 r, theta = me.dynamicsymbols('r, theta')
 r_dot, theta_dot = me.dynamicsymbols('r, theta', 1)
 
 # Parameters
-m, omega = sp.symbols('m omega')
-mu_kr, mu_sr, vr_s, br = sp.symbols('mu_kr mu_sr v_sr b_r')
-mu_kt, mu_st, vt_s, bt = sp.symbols('mu_kt mu_st v_st b_t')
-F_nr, F_nt = sp.symbols('F_nr F_nt', positive=True)  # normal forces
+m, omega = sm.symbols('m omega')
+mu_kr, mu_sr, vr_s, br = sm.symbols('mu_kr mu_sr v_sr b_r')
+mu_kt, mu_st, vt_s, bt = sm.symbols('mu_kt mu_st v_st b_t')
+F_nr, F_nt = sm.symbols('F_nr F_nt', positive=True)  # normal forces
 
 # Inertial Frame and Points
 N = me.ReferenceFrame('N')
@@ -118,7 +118,7 @@ A = N.orientnew('A', 'Axis', [omega * t, N.z])
 A.set_ang_vel(N, omega * N.z)
 
 # Block position on disc
-P = O.locatenew('P', r * cos(theta) * A.x + r * sin(theta) * A.y)
+P = O.locatenew('P', r * sm.cos(theta) * A.x + r * sm.sin(theta) * A.y)
 P.set_vel(N, P.pos_from(O).dt(N)) # velocity in inertial frame
 P.set_vel(A, P.vel(N).express(A))
 # print(P.pos_from(O))
@@ -159,13 +159,13 @@ radial_friction = me.CoulombKineticFriction(mu_kr, F_nr, radial_pathway,
 
 # Tangential Friction Pathway
 # Construct a dummy point slightly ahead in theta direction
-dtheta = sp.Symbol('dtheta')  # small angle increment
-Q = O.locatenew('Q', r * cos(theta + dtheta) * A.x + r * sin(theta + dtheta) * A.y)
+dtheta = sm.Symbol('dtheta')  # small angle increment
+Q = O.locatenew('Q', r * sm.cos(theta + dtheta) * A.x + r * sm.sin(theta + dtheta) * A.y)
 Q.set_vel(N, Q.pos_from(O).dt(N))
 Q.set_vel(A, Q.vel(N).express(A))
 
 tangent_pathway = SlidingPathway(Q, P, A)
-tangent_friction = CoulombKineticFriction(mu_kt, F_nt, tangent_pathway,
+tangent_friction = me.CoulombKineticFriction(mu_kt, F_nt, tangent_pathway,
                                              mu_s=mu_st, v_s=vt_s, sigma=bt)
 
 # Friction Loads
@@ -181,7 +181,7 @@ lagranges_method.form_lagranges_equations()
 
 # Output Equations of Motion
 print("\nLagrangian L:")
-sp.pprint(L)
+sm.pprint(L)
 
 print("\nEquations of Motion:")
 for i, eq in enumerate(lagranges_method.eom, start=1):
