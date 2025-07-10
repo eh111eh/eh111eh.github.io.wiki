@@ -88,3 +88,116 @@ $$m(2r\dot{r}(\omega+\dot{\theta})+r^2 \ddot{\theta})=rF_\theta$$
 
 We get nonlinear coupled ODEs in $r(t)$, $\theta (t)$, with friction terms.
 
+### Code
+
+```python
+import sympy as sp
+import sympy.physics.mechanics as me
+from sympy import *
+from sympy.physics.mechanics import CoulombKineticFriction
+# me.init_vprinting()
+
+# Setup
+t = sp.Symbol('t')
+r, theta = me.dynamicsymbols('r, theta')
+r_dot, theta_dot = me.dynamicsymbols('r, theta', 1)
+
+# Parameters
+m, omega = sp.symbols('m omega')
+mu_kr, mu_sr, vr_s, br = sp.symbols('mu_kr mu_sr v_sr b_r')
+mu_kt, mu_st, vt_s, bt = sp.symbols('mu_kt mu_st v_st b_t')
+F_nr, F_nt = sp.symbols('F_nr F_nt', positive=True)  # normal forces
+
+# Inertial Frame and Points
+N = me.ReferenceFrame('N')
+O = me.Point('O')
+O.set_vel(N, 0)
+
+# Rotating disc frame A
+A = N.orientnew('A', 'Axis', [omega * t, N.z])
+A.set_ang_vel(N, omega * N.z)
+
+# Block position on disc
+P = O.locatenew('P', r * cos(theta) * A.x + r * sin(theta) * A.y)
+P.set_vel(N, P.pos_from(O).dt(N)) # velocity in inertial frame
+P.set_vel(A, P.vel(N).express(A))
+# print(P.pos_from(O))
+
+# Particle
+block = me.Particle('Block', P, m)
+
+# Lagrangian
+L = me.Lagrangian(N, block)  # T - V automatically computed
+
+# Custom Pathway
+class SlidingPathway(me.PathwayBase):
+    def __init__(self, fixed_point, contact_point, frame):
+        self.fixed_point = fixed_point
+        self.contact_point = contact_point
+        self.frame = frame
+
+    @property
+    def length(self):
+        return self.contact_point.pos_from(self.fixed_point).magnitude()
+
+    @property
+    def extension_velocity(self):
+        return self.contact_point.vel(self.frame).magnitude()
+
+    def to_loads(self, force):
+        direction = self.contact_point.vel(self.frame).normalize()
+        force = self.extension_velocity * force
+        return [
+            me.Force(self.fixed_point, -force * direction),
+            me.Force(self.contact_point, force * direction)
+        ]
+
+# Radial Friction Pathway
+radial_pathway = SlidingPathway(O, P, A)
+radial_friction = me.CoulombKineticFriction(mu_kr, F_nr, radial_pathway,
+                                            mu_s=mu_sr, v_s=vr_s, sigma=br)
+
+# Tangential Friction Pathway
+# Construct a dummy point slightly ahead in theta direction
+dtheta = sp.Symbol('dtheta')  # small angle increment
+Q = O.locatenew('Q', r * cos(theta + dtheta) * A.x + r * sin(theta + dtheta) * A.y)
+Q.set_vel(N, Q.pos_from(O).dt(N))
+Q.set_vel(A, Q.vel(N).express(A))
+
+tangent_pathway = SlidingPathway(Q, P, A)
+tangent_friction = CoulombKineticFriction(mu_kt, F_nt, tangent_pathway,
+                                             mu_s=mu_st, v_s=vt_s, sigma=bt)
+
+# Friction Loads
+loads = radial_friction.to_loads() + tangent_friction.to_loads()
+
+# Generalised coordinates and speeds
+coordinates = [r, theta]
+speeds = [r.diff(t), theta.diff(t)]
+
+# Lagrange's Method
+lagranges_method = me.LagrangesMethod(L, coordinates, forcelist=loads, frame=N)
+lagranges_method.form_lagranges_equations()
+
+# Output Equations of Motion
+print("\nLagrangian L:")
+sp.pprint(L)
+
+print("\nEquations of Motion:")
+for i, eq in enumerate(lagranges_method.eom, start=1):
+    print(f"\nEquation of Motion {i}:")
+    print(eq)
+```
+
+Output
+
+```
+Lagrangian L:
+  ⎛                                                                  2                                                                    2⎞
+  ⎜⎛                                   d                    d       ⎞    ⎛                                  d                    d       ⎞ ⎟
+m⋅⎜⎜-ω⋅r(t)⋅sin(θ(t)) - r(t)⋅sin(θ(t))⋅──(θ(t)) + cos(θ(t))⋅──(r(t))⎟  + ⎜ω⋅r(t)⋅cos(θ(t)) + r(t)⋅cos(θ(t))⋅──(θ(t)) + sin(θ(t))⋅──(r(t))⎟ ⎟
+  ⎝⎝                                   dt                   dt      ⎠    ⎝                                  dt                   dt      ⎠ ⎠
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                     2                                                                      
+```
+Lagrangian output matches the theoretical expectation, but eom outputs are TOO LONG, which should be investigated further.
